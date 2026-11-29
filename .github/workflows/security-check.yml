@@ -1,0 +1,71 @@
+name: 🔒 Security Scan (Grep-based)
+
+on:
+  push:
+    branches: [ "main" ]
+    paths:
+      - '**.php'
+  pull_request:
+    branches: [ "main" ]
+    paths:
+      - '**.php'
+
+jobs:
+  security-scan:
+    name: Basic Security Pattern Check
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 📥 Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: 🔍 Check for SQL Injection Patterns (Unparameterised mysqli_query with $_GET/$_POST)
+        run: |
+          echo "🔎 Scanning for unsafe direct SQL query patterns..."
+          bad_patterns=(
+            'mysqli_query.*\$_GET'
+            'mysqli_query.*\$_POST'
+            'mysqli_query.*\$_REQUEST'
+          )
+          found=0
+          for pat in "${bad_patterns[@]}"; do
+            matches=$(grep -rn --include="*.php" -E "$pat" . \
+              --exclude-dir=".git" \
+              --exclude-dir="database" \
+              --exclude-dir="docs" 2>/dev/null || true)
+            if [ -n "$matches" ]; then
+              echo "⚠️  Potential unsafe query pattern '$pat':"
+              echo "$matches"
+              found=$((found + 1))
+            fi
+          done
+          if [ "$found" -gt 0 ]; then
+            echo ""
+            echo "⚠️  $found suspicious pattern(s) found. Please review and migrate to Prepared Statements."
+            # Warn only — do not fail build to allow legacy code co-existence during migration
+          else
+            echo "✅ No unparameterised SQL patterns detected."
+          fi
+
+      - name: 🛡️ Confirm Security Helpers Present
+        run: |
+          echo "🔎 Verifying required security files exist..."
+          required=(
+            "includes/security_helper.php"
+            "includes/audit_helper.php"
+            "includes/password_helper.php"
+            ".htaccess"
+          )
+          missing=0
+          for f in "${required[@]}"; do
+            if [ ! -f "$f" ]; then
+              echo "❌ Missing: $f"
+              missing=$((missing + 1))
+            else
+              echo "✅ Found: $f"
+            fi
+          done
+          if [ "$missing" -gt 0 ]; then
+            echo "❌ $missing required security file(s) missing."
+            exit 1
+          fi

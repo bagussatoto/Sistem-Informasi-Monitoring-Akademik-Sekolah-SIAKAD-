@@ -9,11 +9,27 @@
 </p>
 
 <p align="center">
-  <a href="#fitur-utama"><img src="https://img.shields.io/badge/Status-Active-brightgreen.svg" alt="Project Status"/></a>
-  <a href="#teknologi-dan-alat"><img src="https://img.shields.io/badge/PHP-7.x%20%7C%20MySQLi-777BB4?logo=php&logoColor=white" alt="PHP"/></a>
+  <!-- CI Status -->
+  <a href="https://github.com/bagussatoto/Sistem-Informasi-Monitoring-Akademik-Sekolah-SIAKAD-/actions/workflows/php-lint.yml">
+    <img src="https://github.com/bagussatoto/Sistem-Informasi-Monitoring-Akademik-Sekolah-SIAKAD-/actions/workflows/php-lint.yml/badge.svg" alt="PHP Lint CI"/>
+  </a>
+  <a href="https://github.com/bagussatoto/Sistem-Informasi-Monitoring-Akademik-Sekolah-SIAKAD-/actions/workflows/security-check.yml">
+    <img src="https://github.com/bagussatoto/Sistem-Informasi-Monitoring-Akademik-Sekolah-SIAKAD-/actions/workflows/security-check.yml/badge.svg" alt="Security Scan"/>
+  </a>
+  <!-- Tech Stack -->
+  <a href="#teknologi-dan-alat"><img src="https://img.shields.io/badge/PHP-7.4%20%7C%208.x-777BB4?logo=php&logoColor=white" alt="PHP"/></a>
   <a href="#teknologi-dan-alat"><img src="https://img.shields.io/badge/Database-MySQL-4479A1?logo=mysql&logoColor=white" alt="MySQL"/></a>
   <a href="#teknologi-dan-alat"><img src="https://img.shields.io/badge/Frontend-Bootstrap%20%7C%20jQuery-563D7C?logo=bootstrap&logoColor=white" alt="Bootstrap"/></a>
-  <a href="#profil-pengembang"><img src="https://img.shields.io/badge/Author-Bagus%20Budi%20Satoto-blue" alt="Author"/></a>
+  <a href="#teknologi-dan-alat"><img src="https://img.shields.io/badge/Charts-Chart.js%20v4-FF6384?logo=chartdotjs&logoColor=white" alt="Chart.js"/></a>
+  <!-- Feature Badges -->
+  <img src="https://img.shields.io/badge/Dark%20Mode-✓-1a1a2e?logo=halflife&logoColor=white" alt="Dark Mode"/>
+  <img src="https://img.shields.io/badge/Password-BCRYPT-success?logo=letsencrypt&logoColor=white" alt="BCRYPT"/>
+  <img src="https://img.shields.io/badge/Excel%20Export-✓-217346?logo=microsoftexcel&logoColor=white" alt="Excel Export"/>
+  <img src="https://img.shields.io/badge/PDF%20Rapor-✓-DC143C?logo=adobeacrobatreader&logoColor=white" alt="PDF Rapor"/>
+  <!-- Meta -->
+  <a href="#profil-pengembang"><img src="https://img.shields.io/badge/Author-Bagus%20Budi%20Satoto-0077B6" alt="Author"/></a>
+  <img src="https://img.shields.io/github/last-commit/bagussatoto/Sistem-Informasi-Monitoring-Akademik-Sekolah-SIAKAD-" alt="Last Commit"/>
+  <img src="https://img.shields.io/github/languages/code-size/bagussatoto/Sistem-Informasi-Monitoring-Akademik-Sekolah-SIAKAD-" alt="Code Size"/>
 </p>
 
 ---
@@ -156,6 +172,11 @@ Sistem dirancang modular untuk mengakomodasi seluruh proses bisnis institusi pen
 ### 9. Mode Gelap (Dark Mode) Persisten
 - Tombol pengalih **Mode Gelap / Mode Terang** tersedia langsung di bilah navigasi atas pada seluruh 8 portal (`asset/css/dark-mode.css` & `asset/js/dark-mode.js`).
 - Preferensi tema disimpan secara otomatis di `localStorage` browser sehingga tetap aktif saat berpindah halaman atau portal, sekaligus menyesuaikan warna teks/grid **Chart.js**.
+
+### 10. Integrasi GitHub Actions CI/CD
+- **PHP Lint CI** (`.github/workflows/php-lint.yml`): Pemeriksaan sintaks otomatis seluruh file PHP pada PHP 7.4, 8.1, dan 8.2 setiap kali ada push atau pull request ke branch `main`.
+- **Security Scan** (`.github/workflows/security-check.yml`): Pemindaian pola SQL Injection berpotensi tidak aman dan verifikasi keberadaan file helper keamanan wajib (`security_helper.php`, `audit_helper.php`, `password_helper.php`, `.htaccess`).
+- **Auto Release** (`.github/workflows/release.yml`): Pembuatan GitHub Release otomatis dengan changelog saat membuat tag versi (`v*.*.*`).
 
 ---
 

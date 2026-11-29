@@ -1,0 +1,56 @@
+name: 🔍 PHP Lint & Syntax Check
+
+on:
+  push:
+    branches: [ "main" ]
+    paths:
+      - '**.php'
+      - '.github/workflows/**'
+  pull_request:
+    branches: [ "main" ]
+    paths:
+      - '**.php'
+
+jobs:
+  php-lint:
+    name: PHP Syntax Lint
+    runs-on: ubuntu-latest
+
+    strategy:
+      matrix:
+        php-version: ['7.4', '8.1', '8.2']
+
+    steps:
+      - name: 📥 Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: 🐘 Setup PHP ${{ matrix.php-version }}
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php-version }}
+          tools: none
+          extensions: mysqli, mbstring, json, fileinfo
+
+      - name: 📋 PHP Version Info
+        run: php --version
+
+      - name: 🔍 Lint All PHP Files (Parallel)
+        run: |
+          echo "🔎 Checking PHP syntax on all .php files..."
+          errors=0
+          while IFS= read -r -d '' file; do
+            result=$(php -l "$file" 2>&1)
+            if [ $? -ne 0 ]; then
+              echo "❌ Syntax error in: $file"
+              echo "$result"
+              errors=$((errors + 1))
+            fi
+          done < <(find . -name "*.php" -not -path "./.git/*" -print0)
+
+          if [ "$errors" -gt 0 ]; then
+            echo ""
+            echo "❌ Found $errors file(s) with PHP syntax errors."
+            exit 1
+          else
+            echo "✅ All PHP files passed syntax check."
+          fi

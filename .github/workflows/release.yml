@@ -1,0 +1,62 @@
+name: 📦 Release / Tag Summary
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+
+jobs:
+  release-summary:
+    name: Generate Release Notes
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: 📥 Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: 📋 Get Tag Info
+        id: tag_info
+        run: |
+          TAG_NAME="${GITHUB_REF##refs/tags/}"
+          echo "tag=$TAG_NAME" >> $GITHUB_OUTPUT
+          echo "date=$(date +'%Y-%m-%d')" >> $GITHUB_OUTPUT
+
+      - name: 📝 Collect Recent Commits Since Last Tag
+        id: changelog
+        run: |
+          PREV_TAG=$(git describe --abbrev=0 --tags HEAD^ 2>/dev/null || echo "")
+          if [ -n "$PREV_TAG" ]; then
+            LOG=$(git log "$PREV_TAG"..HEAD --oneline --no-merges 2>/dev/null | head -30)
+          else
+            LOG=$(git log --oneline --no-merges 2>/dev/null | head -30)
+          fi
+          echo "changelog<<EOF" >> $GITHUB_OUTPUT
+          echo "$LOG" >> $GITHUB_OUTPUT
+          echo "EOF" >> $GITHUB_OUTPUT
+
+      - name: 🚀 Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.tag_info.outputs.tag }}
+          name: "SIAKAD ${{ steps.tag_info.outputs.tag }} (${{ steps.tag_info.outputs.date }})"
+          body: |
+            ## 🎓 Sistem Informasi Monitoring Akademik Sekolah (SIAKAD)
+            **Rilis**: `${{ steps.tag_info.outputs.tag }}`  
+            **Tanggal**: ${{ steps.tag_info.outputs.date }}
+
+            ### 📋 Perubahan dalam rilis ini:
+            ```
+            ${{ steps.changelog.outputs.changelog }}
+            ```
+
+            ### 🚀 Cara Instalasi
+            Lihat [Panduan Instalasi](https://github.com/bagussatoto/Sistem-Informasi-Monitoring-Akademik-Sekolah-SIAKAD-#-panduan-instalasi--konfigurasi) di README.
+
+            ---
+            Dibuat oleh **Bagus Budi Satoto** (bagusbudi1308@gmail.com)
+          draft: false
+          prerelease: false
