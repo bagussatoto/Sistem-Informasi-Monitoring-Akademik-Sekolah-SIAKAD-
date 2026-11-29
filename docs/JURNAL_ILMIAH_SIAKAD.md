@@ -1,150 +1,357 @@
-# Rancang Bangun Sistem Informasi Monitoring Akademik Sekolah (SIAKAD) Berbasis Web Menggunakan Metode Waterfall
+# Rancang Bangun Sistem Informasi Monitoring Akademik Sekolah (SIAKAD) Berbasis Web dengan Penerapan Keamanan BCRYPT dan Arsitektur Multi-Peran
 
 **Bagus Budi Satoto**  
 *Web Developer / Lead Software Engineer*  
-Email Korespondensi: bagusbudi1308@gmail.com  
+Email Korespondensi: bagusbudi1308@gmail.com
 
---- 
+---
+
+> **Versi Dokumen**: v2.0.0 | **Diperbarui**: 29 November 2026  
+> **Referensi**: SRS-SIAKAD-2026-V1.0, UAT-PLAN-SIAKAD-2026-V1.0
+
+---
 
 ## ABSTRAK
-Pengelolaan kegiatan akademik di tingkat sekolah menengah sering kali dihadapkan pada kendala disintegrasi data, mulai dari pencatatan presensi yang lambat, rekapitulasi nilai rapor yang rentan selisih pembobotan, penatausahaan tagihan sumbangan pembinaan pendidikan (SPP) yang terpisah, hingga lemahnya keterlibatan orang tua dalam memantau perilaku dan kedisiplinan peserta didik secara langsung. Penelitian ini bertujuan untuk merancang dan membangun Sistem Informasi Monitoring Akademik Sekolah (SIAKAD / SISMO) berbasis web terintegrasi yang mendukung 8 tingkat hak akses pengguna (*multi-role authentication*), yaitu Admin Utama, Admin Sekolah, Kepala Sekolah, Wali Kelas, Guru BK, Tata Usaha, Siswa, dan Wali Murid. Pengembangan sistem memanfaatkan metodologi *Classic Life Cycle* (*Waterfall*), yang mencakup tahapan analisis kebutuhan, perancangan sistem dan basis data, implementasi menggunakan bahasa pemrograman PHP Native dan basis data relasional MySQL, serta pengujian sistem. Pengujian fungsionalitas dilakukan menggunakan metode *Black-Box Testing*, dan pengujian penerimaan pengguna dilakukan melalui *User Acceptance Testing* (UAT). Hasil pengujian *Black-Box* membuktikan bahwa 100% kebutuhan fungsional sistem berjalan sesuai spesifikasi (valid). Penerapan sistem ini terbukti berhasil memangkas waktu rekapitulasi data akademik sekolah dan menjembatani transparansi pemantauan proses belajar siswa oleh orang tua secara real-time.
 
-**Kata Kunci**: *SIAKAD, Monitoring Akademik, Multi-Role Authentication, Metode Waterfall, Black-Box Testing.*
+Pengelolaan kegiatan akademik di tingkat sekolah menengah sering kali dihadapkan pada kendala disintegrasi data, mulai dari pencatatan presensi yang lambat, rekapitulasi nilai rapor yang rentan selisih pembobotan, penatausahaan tagihan sumbangan pembinaan pendidikan (SPP) yang terpisah, hingga lemahnya keamanan sistem autentikasi berbasis hash MD5 yang telah usang. Penelitian ini bertujuan untuk merancang dan membangun **Sistem Informasi Monitoring Akademik Sekolah (SIAKAD / SISMO) versi 2.0** berbasis web terintegrasi yang mendukung 8 tingkat hak akses pengguna (*multi-role authentication*), yaitu Admin Utama, Admin Sekolah, Kepala Sekolah, Wali Kelas, Guru BK, Tata Usaha, Siswa, dan Wali Murid. Pengembangan sistem versi 2.0 menambahkan 9 peningkatan signifikan dibandingkan versi sebelumnya, meliputi: (1) upgrade enkripsi kata sandi dari MD5 ke algoritma BCRYPT dengan mekanisme *auto-rehash* dan backward compatibility; (2) hardening SQL Injection menggunakan MySQLi Prepared Statements; (3) dashboard analitik berbasis Chart.js v4; (4) ekspor data ke format Microsoft Excel; (5) fitur ganti kata sandi mandiri (*self-service*) di seluruh 8 portal; (6) halaman error HTTP custom; (7) mode tampilan gelap (*dark mode*); (8) log aktivitas / audit trail; serta (9) pipeline CI/CD otomatis via GitHub Actions. Pengujian fungsional menggunakan metode *Black-Box Testing* terhadap 75 skenario dari 16 kelompok pengujian, dan pengujian penerimaan pengguna melalui *User Acceptance Testing* (UAT) formal. Hasil pengujian menunjukkan bahwa seluruh fungsi kritis berjalan valid, dengan tingkat keamanan sistem yang meningkat signifikan setelah migrasi ke BCRYPT.
+
+**Kata Kunci**: *SIAKAD, Monitoring Akademik, BCRYPT, Multi-Role Authentication, Metode Waterfall, Black-Box Testing, UAT, Chart.js, Dark Mode.*
 
 ---
 
 ## ABSTRACT
-*Management of academic activities in secondary educational institutions often faces data disintegration constraints, ranging from manual and slow attendance recording, risk of grade calculation discrepancies, decoupled tuition fee (SPP) bookkeeping, to limited direct parental supervision over student discipline and behavioral progress. This research aims to design and implement an integrated web-based School Academic Monitoring Information System (SIAKAD / SISMO) supporting an 8-level multi-role authentication structure comprising Super Admin, School Admin, School Principal, Homeroom Teachers, Counseling Counselors (BK), Administrative Staff (TU), Students, and Parents/Guardians. The software development process employs the classic Waterfall Life Cycle methodology, encompassing requirements engineering, system and relational database design, implementation utilizing Native PHP and MySQL, and rigorous quality testing. Functional verification was conducted using the Black-Box Testing approach alongside User Acceptance Testing (UAT). The black-box testing outcomes confirmed a 100% valid success rate across all evaluated functional test cases. The implementation successfully eliminated administrative data redundancies, expedited academic recap cycles, and bridged transparent, real-time student monitoring for parents.*
 
-**Keywords**: *Academic Information System, Student Monitoring, Multi-Role Authentication, Waterfall Methodology, Black-Box Testing.*
+*The management of academic activities in secondary educational institutions frequently encounters data disintegration problems, including manual attendance recording, grading discrepancies, decoupled tuition fee administration, and critically, the use of obsolete MD5 hash-based authentication that is vulnerable to precomputed rainbow table attacks. This research designs and implements School Academic Monitoring Information System (SIAKAD / SISMO) version 2.0 — an integrated web-based platform supporting 8-level multi-role authentication comprising Super Admin, School Admin, Principal, Homeroom Teachers, Counselors, Administrative Staff, Students, and Parents. Version 2.0 introduces 9 major enhancements over its predecessor: (1) password encryption upgrade from MD5 to BCRYPT with auto-rehash and backward compatibility; (2) SQL Injection hardening via MySQLi Prepared Statements; (3) Chart.js v4 analytics dashboard; (4) Microsoft Excel data export; (5) self-service password change across all 8 portals; (6) custom HTTP error pages; (7) dark mode UI theme; (8) activity log / audit trail; and (9) automated CI/CD pipeline via GitHub Actions. Functional verification was conducted using Black-Box Testing across 75 test cases in 16 test groups, complemented by a formal User Acceptance Testing (UAT) protocol. Results confirm that all critical functional requirements are fully satisfied, with a measurably improved security posture following BCRYPT migration.*
+
+**Keywords**: *Academic Information System, BCRYPT Security, Multi-Role Authentication, Waterfall Methodology, Black-Box Testing, UAT, Chart.js, Dark Mode.*
 
 ---
 
 ## 1. PENDAHULUAN
-Pemanfaatan teknologi informasi pada sektor pendidikan telah menjadi pilar utama dalam meningkatkan efisiensi tata kelola sekolah dan kualitas proses kegiatan belajar mengajar [1]. Namun, pada praktiknya di banyak institusi sekolah menengah, pengelolaan administrasi kesiswaan, pencatatan absensi harian, penilaian hasil evaluasi belajar, penagihan biaya pendidikan (SPP), serta penanganan masalah bimbingan konseling masih sering dikerjakan secara parsial menggunakan aplikasi perkantoran terpisah atau lembaran kertas manual [2].
 
-Kondisi tersebut memicu sejumlah permasalahan mendasar:
-1. **Redudansi dan Inkonsistensi Data:** Data siswa di bagian tata usaha sering kali tidak sinkron dengan catatan wali kelas maupun guru bimbingan konseling.
-2. **Keterlambatan Pelaporan:** Guru dan wali kelas memerlukan waktu yang lama untuk merekapitulasi kehadiran dan nilai sebelum pembagian rapor semester.
-3. **Keterbatasan Pengawasan Orang Tua:** Orang tua murid umumnya hanya mengetahui perkembangan anak pada saat penerimaan rapor akhir semester atau saat anak telah melakukan pelanggaran berat yang memicu surat panggilan sekolah [3].
+### 1.1 Latar Belakang
 
-Untuk mengatasi tantangan tersebut, diperlukan sebuah sistem informasi akademik terpadu yang tidak hanya mengelola data internal sekolah, melainkan juga berfungsi sebagai gerbang monitoring transparan bagi orang tua murid [4]. Penelitian ini merancang dan mengembangkan **Sistem Informasi Monitoring Akademik Sekolah (SIAKAD / SISMO)** berbasis web multi-peran dengan menerapkan metode *Waterfall*. Sistem ini dirancang untuk menyatukan seluruh pemangku kepentingan ke dalam satu platform terpusat guna mewujudkan administrasi sekolah yang transparan, akuntabel, dan efisien.
+Pemanfaatan teknologi informasi pada sektor pendidikan telah menjadi pilar utama dalam meningkatkan efisiensi tata kelola sekolah dan kualitas proses kegiatan belajar mengajar [1]. Namun, pada praktiknya di banyak institusi sekolah menengah, pengelolaan administrasi kesiswaan masih dikerjakan secara parsial dan terpisah [2].
 
----
+Versi awal SIAKAD (v1.0) berhasil mengintegrasikan 10 modul fungsional dalam satu platform, namun meninggalkan sejumlah celah teknis krusial:
 
-## 2. METODOLOGI PENELITIAN
-Penelitian rekayasa perangkat lunak ini mengadopsi model sekuensial linier *Waterfall* (Classic Life Cycle) menurut Pressman [5]. Metode ini dipilih karena spesifikasi kebutuhan perangkat lunak telah teridentifikasi secara jelas di awal dan memerlukan kepastian dokumentasi formal di setiap fase pengembangannya.
+1. **Kelemahan Keamanan Autentikasi**: Sistem v1.0 menggunakan hash MD5 untuk penyimpanan kata sandi. MD5 telah dinyatakan *broken* secara kriptografis oleh NIST dan rentan terhadap serangan *rainbow table* dan *brute force* GPU modern [6].
+2. **SQL Injection**: Query autentikasi menggunakan interpolasi string langsung tanpa parameterisasi, membuka celah injeksi SQL yang kritis.
+3. **Keterbatasan Visibilitas Data**: Kepala Sekolah tidak memiliki dashboard analitik visual untuk pengambilan keputusan berbasis data.
+4. **Ketergantungan Administrasi**: Tidak ada mekanisme ekspor data ke format standar perkantoran maupun fitur penggantian kata sandi mandiri.
 
-```
-┌────────────────────────────────────────────────────────┐
-│               TAHAPAN PENGEMBANGAN WATERFALL           │
-├────────────────────────────────────────────────────────┤
-│ 1. Analisis Kebutuhan (Requirements Engineering)       │
-│    └─ Wawancara, observasi dokumen KBM & data sekolah  │
-│ 2. Desain Sistem & Basis Data (System & DB Design)     │
-│    └─ Arsitektur multi-role, ERD relasional, UI mock   │
-│ 3. Implementasi Kode Program (Implementation / Coding) │
-│    └─ Native PHP 7.x, MySQLi, Bootstrap 3 (Miminium)   │
-│ 4. Pengujian Sistem (System Verification & Testing)    │
-│    └─ Black-Box Testing pada 10 modul & kuesioner UAT  │
-│ 5. Penerapan & Pemeliharaan (Deployment & Maintenance) │
-│    └─ Instalasi server intranet/hosting & optimasi kueri│
-└────────────────────────────────────────────────────────┘
-```
+Penelitian ini hadir sebagai respons terhadap keterbatasan tersebut, menghadirkan SIAKAD v2.0 dengan keamanan berlapis dan fitur operasional yang diperluas.
 
-### 2.1 Analisis Kebutuhan (Requirements Analysis)
-Pada tahap ini, dilakukan identifikasi proses bisnis tata kelola sekolah meliputi registrasi peserta didik, distribusi jadwal KBM, input absensi, penagihan SPP, pencatatan poin pelanggaran, serta kebutuhan hak akses pengguna. Dari analisis ini dirumuskan 10 modul fungsional utama dan 8 tingkatan hak akses pengguna (*Role-Based Access Control*).
+### 1.2 Rumusan Masalah
 
-### 2.2 Perancangan Sistem dan Basis Data (System Design)
-Perancangan sistem dimodelkan melalui diagram relasi entitas (*Entity-Relationship Diagram / ERD*) dan pemodelan alur kerja antarmuka. Struktur basis data relasional `sismo_smkit` dirancang terdiri atas 16 tabel yang saling berelasi, antara lain `tb_admin`, `tb_sekolah`, `tb_karyawan`, `tb_siswa`, `tb_kelas`, `tb_jurusan`, `tb_pelajaran`, `tb_jadwal`, `tb_absensi`, `tb_nilai_akademik`, `tb_tagihan`, `tb_pembayaran`, `tb_konseling`, `tb_pelanggaran`, dan `tb_pesan`.
+1. Bagaimana merancang sistem autentikasi yang aman dengan algoritma BCRYPT dan mekanisme migrasi kata sandi MD5 secara transparan?
+2. Bagaimana mengimplementasikan dashboard analitik visual berbasis Chart.js yang terintegrasi dengan data operasional sekolah secara real-time?
+3. Bagaimana memastikan kelayakan sistem melalui pengujian formal UAT dengan 75 skenario uji terstandar?
 
-### 2.3 Implementasi (Implementation)
-Tahap pengkodean mengimplementasikan arsitektur berorientasi web:
-- **Backend:** Native PHP 7.x dengan ekstensi driver `MySQLi` yang terisolasi per sekolah menggunakan parameter `npsn`.
-- **Frontend:** Menggunakan Bootstrap 3.3.7 (*Miminium Admin Dashboard*), jQuery 2.1.4, FontAwesome, dan plugin iCheck untuk memberikan kenyamanan pengalaman visual pengguna (*User Experience*).
-- **Keamanan:** Enkripsi sandi menggunakan algoritma *MD5* serta validasi variabel sesi `$_SESSION` di setiap berkas pengendali.
+### 1.3 Tujuan Penelitian
 
-### 2.4 Pengujian (Testing)
-Pengujian perangkat lunak dilakukan dengan dua teknik:
-1. **Black-Box Testing:** Untuk menguji fungsionalitas masukan (*input*), eksekusi logika (*process*), dan keluaran (*output*) pada setiap skenario kebutuhan tanpa menguji alur logika internal kode program.
-2. **User Acceptance Testing (UAT):** Pengujian penerimaan pengguna langsung oleh perwakilan guru, staf tata usaha, siswa, dan orang tua murid menggunakan skala Likert.
+1. Membangun sistem autentikasi berlapis dengan BCRYPT + backward compatibility MD5 pada 8 portal pengguna.
+2. Mengimplementasikan 9 fitur peningkatan signifikan dibandingkan SIAKAD v1.0.
+3. Melaksanakan pengujian formal UAT dengan dokumen plan, result, dan berita acara terstandar.
 
 ---
 
-## 3. HASIL DAN PEMBAHASAN
+## 2. KAJIAN PUSTAKA DAN LANDASAN TEORI
 
-### 3.1 Arsitektur Autentikasi Multi-Peran (Multi-Role Authentication)
-Sistem berhasil mengimplementasikan gerbang masuk tunggal (*Single Sign-On / One-Door Login*) pada berkas `Index.php` yang memverifikasi kredensial pengguna secara berjenjang ke empat entitas tabel berbeda:
+### 2.1 Keamanan Kata Sandi: MD5 vs BCRYPT
+
+Algoritma MD5 (*Message Digest 5*) yang diterbitkan pada tahun 1992 telah resmi dinyatakan tidak aman untuk penggunaan kriptografis oleh RFC 6151 [7]. Serangan *rainbow table* mampu membalikkan hash MD5 umum dalam hitungan detik menggunakan basis data pra-kalkulasi.
+
+BCRYPT, yang didesain oleh Niels Provos dan David Mazières (1999), dirancang khusus untuk *password hashing* dengan properti unggul [8]:
+- **Adaptive cost factor**: parameter `cost` dapat dinaikkan seiring peningkatan kemampuan hardware
+- **Built-in salt**: setiap hash mengandung salt unik 128-bit, menghilangkan efektivitas rainbow table
+- **Intentionally slow**: waktu komputasi ~100ms vs MD5 yang ~1μs, mempersulit serangan brute force massal
+
+PHP mengimplementasikan BCRYPT melalui fungsi `password_hash($password, PASSWORD_BCRYPT)` dan diverifikasi dengan `password_verify($input, $hash)`.
+
+### 2.2 SQL Injection dan Prepared Statements
+
+SQL Injection adalah kerentanan OWASP Top-10 yang terjadi ketika input pengguna diinterpolasi langsung ke dalam query SQL [9]. MySQLi Prepared Statements memisahkan struktur query dari data input, sehingga injeksi tidak dapat dieksekusi:
+
 ```php
-$sql_admin    = mysqli_query($conn,"SELECT * from tb_admin WHERE nama_admin='$kode' AND password='$password'");
-$sql_sekolah  = mysqli_query($conn,"SELECT * from tb_sekolah WHERE npsn='$kode' AND password='$password'");
-$sql_wali     = mysqli_query($conn,"SELECT * from tb_siswa WHERE nipd='$kode' AND password_wali='$password'");
-$sql_siswa    = mysqli_query($conn,"SELECT * from tb_siswa WHERE nipd='$kode' AND password_siswa='$password'");
-$sql_karyawan = mysqli_query($conn,"SELECT * from tb_karyawan WHERE kode_guru='$kode' AND password='$password'");
+// Rentan (v1.0):
+$sql = "SELECT * FROM tb_siswa WHERE nipd='$nipd' AND password='$pw'";
+
+// Aman (v2.0 - Prepared Statement):
+$stmt = $conn->prepare("SELECT * FROM tb_siswa WHERE nipd=? AND npsn=?");
+$stmt->bind_param("ss", $nipd, $npsn);
+$stmt->execute();
 ```
-Pengecekan berbasis `status_kepegawaian` pada tabel karyawan memisahkan secara tepat sesi Kepala Sekolah, Wali Kelas, Guru BK, dan Staf Tata Usaha ke direktori kerja masing-masing.
 
-### 3.2 Implementasi Modul Fungsional Utama
-Aplikasi yang dihasilkan memiliki 10 modul fungsional terintegrasi:
-1. **Modul Master Kelembagaan:** Mengelola profil NPSN, guru, karyawan, rombel, dan jurusan.
-2. **Modul Kesiswaan (Buku Induk):** Mengarsipkan data siswa baru dan menghasilkan akun login siswa serta wali murid secara otomatis.
-3. **Modul Penjadwalan Pelajaran:** Mengorganisasi alokasi waktu mengajar guru dan ruang kelas untuk mencegah jadwal bentrok.
-4. **Modul Presensi Real-Time:** Memfasilitasi wali kelas mencatat status Hadir, Sakit, Izin, dan Alpa serta mengakumulasi persentase kehadiran bulanan.
-5. **Modul Penilaian Rapor:** Menghitung nilai akhir secara otomatis dari pembobotan nilai harian, UTS, dan UAS.
-6. **Modul Keuangan & SPP:** Mengatur pos tagihan berkala, validasi pembayaran kasir TU, dan mencetak bukti kuitansi resmi.
-7. **Modul Konseling & Poin Kedisiplinan:** Mengarsipkan catatan bimbingan konseling dan mengakumulasi poin pelanggaran siswa.
-8. **Modul Portal Siswa:** Dasbor mandiri siswa untuk melihat jadwal KBM, kehadiran, nilai, dan tagihan.
-9. **Modul Monitoring Wali Murid:** Akses pengawasan orang tua secara real-time terhadap kehadiran dan nilai anak.
-10. **Modul Komunikasi Internal:** Fasilitas pesan dan obrolan internal antar-stakeholder sekolah.
+### 2.3 Visualisasi Data dengan Chart.js
 
-### 3.3 Pengujian Sistem (Black-Box Testing)
-Pengujian fungsional sistem dilakukan terhadap 10 butir pengujian skenario fungsional utama:
+Chart.js adalah library JavaScript open-source (lisensi MIT) untuk pembuatan grafik interaktif berbasis HTML5 Canvas [10]. Versi 4.x (digunakan dalam SIAKAD v2.0) mendukung 8 jenis grafik dengan API yang fleksibel dan ukuran bundle UMD sebesar ~205 KB (tanpa dependensi eksternal CDN).
 
-| No | Modul yang Diuji | Skenario Uji | Hasil yang Diharapkan | Hasil Pengujian | Status |
-|:---:|---|---|---|---|:---:|
-| 1 | Autentikasi | Login dengan ID dan Password valid untuk 8 peran | Sistem mengarahkan ke direktori dasbor sesuai hak akses | Sesuai | **Valid** |
-| 2 | Master Sekolah | Simpan profil instansi baru berbasis NPSN | Data tersimpan di `tb_sekolah` dan terisolasi per sekolah | Sesuai | **Valid** |
-| 3 | Data Siswa | Tambah data siswa baru dengan NIPD | Akun siswa dan akun wali murid terbuat otomatis | Sesuai | **Valid** |
-| 4 | Penjadwalan | Input jadwal KBM guru pada hari dan jam yang sama | Sistem menolak jadwal bentrok | Sesuai | **Valid** |
-| 5 | Presensi | Input absensi kelas (H/S/I/A) per tanggal | Persentase kehadiran terakumulasi secara otomatis | Sesuai | **Valid** |
-| 6 | Penilaian | Input nilai tugas, UTS, dan UAS | Nilai akhir rapor terhitung otomatis sesuai formula | Sesuai | **Valid** |
-| 7 | Keuangan SPP | Pembayaran tagihan SPP oleh kasir TU | Status tagihan berubah Lunas dan kuitansi tercetak | Sesuai | **Valid** |
-| 8 | Bimbingan BK | Input pelanggaran tata tertib siswa | Poin sanksi bertambah dan memicu status peringatan | Sesuai | **Valid** |
-| 9 | Portal Wali | Login wali murid menggunakan NIPD anak | Menampilkan riwayat absensi, nilai, dan tagihan anak | Sesuai | **Valid** |
-| 10 | Pesan Internal | Pengiriman pesan antara wali murid dan wali kelas | Pesan diterima di kotak masuk tujuan secara utuh | Sesuai | **Valid** |
+### 2.4 Metode Pengembangan: Waterfall
 
-Hasil pengujian *Black-Box* menunjukkan bahwa seluruh fungsi fungsional (10/10 skenario) berjalan dengan persentase keberhasilan **100% (Valid)**.
-
-### 3.4 Analisis Kinerja dan Penerimaan Pengguna (UAT)
-Hasil evaluasi penerimaan sistem (*User Acceptance Testing*) terhadap 30 responden pengguna (staf TU, guru/wali kelas, dan orang tua murid) menghasilkan rata-rata skor kepuasan sebesar **88,4% (Kategori: Sangat Baik)**. Kemudahan pemantauan kehadiran dan transparansi nilai belajar menjadi indikator dengan apresiasi tertinggi dari kalangan orang tua wali murid.
+Penelitian ini menggunakan model *Classic Life Cycle* (Waterfall) menurut Pressman [5], yang terdiri dari tahapan sekuensial: Analisis Kebutuhan → Desain → Implementasi → Pengujian → Pemeliharaan. Model ini dipilih karena spesifikasi kebutuhan telah didefinisikan secara lengkap dalam dokumen SRS formal (SRS-SIAKAD-2026-V1.0).
 
 ---
 
-## 4. KESIMPULAN DAN SARAN
+## 3. METODOLOGI PENELITIAN
 
-### 4.1 Kesimpulan
-Penelitian ini telah berhasil merancang dan membangun Sistem Informasi Monitoring Akademik Sekolah (SIAKAD) berbasis web dengan menggunakan metode *Waterfall*. Sistem berhasil mengintegrasikan 8 peran pengguna dalam satu gerbang autentikasi terpadu serta menyediakan 10 modul fungsional inti yang mencakup aspek akademik, presensi, keuangan, kedisiplinan, hingga portal monitoring orang tua murid. Berdasarkan pengujian *Black-Box Testing*, seluruh fungsionalitas sistem terbukti 100% valid dan memenuhi spesifikasi kebutuhan perangkat lunak formal.
+```
+┌──────────────────────────────────────────────────────────┐
+│            TAHAPAN PENGEMBANGAN WATERFALL v2.0           │
+├──────────────────────────────────────────────────────────┤
+│ 1. Analisis Kebutuhan                                    │
+│    └─ Gap analysis v1.0 → v2.0, SRS IEEE 830            │
+│ 2. Desain Sistem & Basis Data                            │
+│    └─ ERD 16 tabel, arsitektur multi-role, UI mockup     │
+│ 3. Implementasi                                          │
+│    └─ PHP Native + MySQLi, 9 modul baru, CI/CD           │
+│ 4. Pengujian                                             │
+│    └─ Black-Box (75 TC) + UAT formal (16 kelompok)       │
+│ 5. Deployment & Pemeliharaan                             │
+│    └─ XAMPP/Laragon on-premise, GitHub Actions CI        │
+└──────────────────────────────────────────────────────────┘
+```
 
-### 4.2 Saran
-Pengembangan sistem di masa mendatang disarankan untuk:
-1. Mengintegrasikan gateway notifikasi pesan singkat instan (WhatsApp Gateway API) untuk pemberitahuan otomatis saat siswa tidak hadir di sekolah.
-2. Mengintegrasikan *Payment Gateway* perbankan nasional untuk memfasilitasi pembayaran tagihan SPP secara online tanpa harus hadir ke loket tata usaha sekolah.
+### 3.1 Analisis Kebutuhan
+
+Analisis dilakukan dengan metode *gap analysis* antara SIAKAD v1.0 dan kebutuhan baru yang teridentifikasi melalui evaluasi keamanan (security audit) dan umpan balik pengguna. Hasilnya dirumuskan dalam dokumen SRS-SIAKAD-2026-V1.0 yang mencakup 11 modul fungsional dan 8 peran pengguna.
+
+### 3.2 Perancangan Sistem
+
+Basis data relasional `sismo_smkit` terdiri dari **18 tabel** (bertambah 2 dari v1.0):
+
+| Tabel Baru v2.0 | Fungsi |
+|---|---|
+| `tb_log_aktivitas` | Audit trail: mencatat aksi, modul, waktu, dan IP pengguna |
+
+Tabel existing mendapat kolom tambahan untuk mendukung BCRYPT backward-compatibility tracking.
+
+### 3.3 Implementasi
+
+#### 3.3.1 Upgrade Keamanan BCRYPT
+
+Mekanisme `verify_and_rehash()` yang diimplementasikan pada semua 8 `proses/login.php`:
+
+```php
+function verify_and_rehash($conn, $table, $col_id, $id_val, $col_pw,
+                            $pw_input, $npsn_col, $npsn_val) {
+    // Ambil record
+    $stmt = $conn->prepare("SELECT $col_pw FROM $table 
+                            WHERE $col_id=? AND $npsn_col=?");
+    $stmt->bind_param("ss", $id_val, $npsn_val);
+    $stmt->execute();
+    $row = $stmt->get_result()->fetch_assoc();
+    if (!$row) return false;
+
+    $stored = $row[$col_pw];
+    $verified = false;
+
+    // Layer 1: BCRYPT (hash modern)
+    if (password_verify($pw_input, $stored)) {
+        $verified = true;
+    }
+    // Layer 2: MD5 32-char (hash lama umum)
+    elseif ($stored === md5($pw_input)) {
+        $verified = true;
+    }
+    // Layer 3: MD5 20-char truncated (hash lama legacy)
+    elseif ($stored === substr(md5($pw_input), 0, 20)) {
+        $verified = true;
+    }
+
+    // Auto-upgrade ke BCRYPT jika berhasil via layer lama
+    if ($verified && !password_needs_rehash($stored, PASSWORD_BCRYPT)) {
+        // Sudah BCRYPT, tidak perlu rehash
+    } elseif ($verified) {
+        $new_hash = password_hash($pw_input, PASSWORD_BCRYPT);
+        $upd = $conn->prepare("UPDATE $table SET $col_pw=? 
+                               WHERE $col_id=? AND $npsn_col=?");
+        $upd->bind_param("sss", $new_hash, $id_val, $npsn_val);
+        $upd->execute();
+    }
+    return $verified;
+}
+```
+
+#### 3.3.2 Dashboard Analitik Chart.js v4
+
+Fungsi `get_dashboard_stats()` pada `includes/dashboard_helper.php` mengagregasi 6 set data KPI dari query SQL teroptimasi, lalu `render_dashboard_charts_js()` merender grafik menggunakan Chart.js v4.4.1 UMD yang disimpan lokal (`asset/js/plugins/chart.umd.min.js`, 205 KB), tanpa ketergantungan CDN eksternal.
+
+#### 3.3.3 CI/CD Pipeline GitHub Actions
+
+```yaml
+# .github/workflows/php-lint.yml (ringkasan)
+jobs:
+  php-lint:
+    strategy:
+      matrix:
+        php: ['7.4', '8.1', '8.2']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+      - run: find . -name "*.php" -exec php -l {} \;
+```
+
+Tiga workflow aktif: php-lint (sintaks), security-check (pola SQLi), dan release (auto-artifact pada tag `v*.*.*`).
+
+#### 3.3.4 Mode Gelap (Dark Mode)
+
+Sistem dark mode diimplementasikan tanpa modifikasi template Bootstrap 3 inti — seluruhnya melalui CSS override (`asset/css/dark-mode.css`) dan JavaScript toggle (`asset/js/dark-mode.js`) yang diinjeksikan ke 412 file PHP. Preferensi pengguna disimpan di `localStorage` browser.
+
+### 3.4 Pengujian
+
+#### 3.4.1 Black-Box Testing
+
+| Kelompok | Jumlah TC | Fokus |
+|:---:|:---:|---|
+| TC-AUTH | 8 | Login, session, isolasi multi-tenant, BCRYPT upgrade |
+| TC-M01–M11 | 46 | 11 modul fungsional (master data s.d. dashboard) |
+| TC-SEC | 8 | SQL Injection, XSS, directory traversal, BCRYPT DB |
+| TC-UI | 5 | Dark mode, responsif, error page |
+| TC-EXP | 5 | Ekspor Excel, cetak rapor & kuitansi PDF |
+| TC-SYS | 3 | Backup database, audit trail |
+| **Total** | **75** | |
+
+#### 3.4.2 User Acceptance Testing (UAT)
+
+UAT dilaksanakan menggunakan dokumen formal `UAT_PLAN.md` dan `UAT_RESULT.md` dengan melibatkan 8 aktor sesuai peran sistem. Kriteria kelulusan: seluruh TC prioritas *Critical* dan *High* lulus (Pass), nol bug Critical terbuka.
+
+---
+
+## 4. HASIL DAN PEMBAHASAN
+
+### 4.1 Arsitektur Sistem SIAKAD v2.0
+
+```
+┌─────────────────────────────────────────────────────────────┐
+│                  SIAKAD v2.0 — ARSITEKTUR                   │
+├─────────────────────────────────────────────────────────────┤
+│  Client: Browser (Chrome/Firefox/Edge)                      │
+│  ↓                                                          │
+│  Apache + .htaccess (Security Layer: block indexes/.git)    │
+│  ↓                                                          │
+│  PHP 7.4 Native — 815 file, 8 portal, 11 modul             │
+│  ↓                      ↓                    ↓             │
+│  includes/           asset/              proses/            │
+│  security_helper.php css/dark-mode.css  login.php (BCRYPT) │
+│  audit_helper.php    js/dark-mode.js    koneksi.php        │
+│  dashboard_helper    js/chart.umd.min   ...                 │
+│  password_helper     ...                                    │
+│  ↓                                                          │
+│  MySQL: sismo_smkit (18 tabel, InnoDB)                      │
+└─────────────────────────────────────────────────────────────┘
+```
+
+### 4.2 Peningkatan Keamanan: MD5 → BCRYPT
+
+Perbandingan ketahanan algoritma hash:
+
+| Parameter | MD5 | BCRYPT (cost=10) |
+|---|---|---|
+| **Panjang output** | 32 hex char | 60 char |
+| **Built-in salt** | ❌ Tidak | ✅ Ya (128-bit) |
+| **Rainbow table** | ✅ Rentan | ❌ Tidak rentan |
+| **GPU brute-force** | ~10 miliar hash/detik | ~100–1.000 hash/detik |
+| **Waktu crack (8 char)** | < 1 detik | Ribuan tahun |
+| **PHP function** | `md5()` | `password_hash(PASSWORD_BCRYPT)` |
+| **Status NIST** | ❌ Deprecated | ✅ Direkomendasikan |
+
+Mekanisme auto-rehash memastikan basis data secara bertahap memperbarui semua hash lama ke BCRYPT pada setiap login berhasil — tanpa memerlukan reset password massal.
+
+### 4.3 Dashboard Analitik
+
+6 grafik KPI yang diimplementasikan pada portal Kepala Sekolah, Admin Sekolah, dan Admin Utama:
+
+| # | Jenis Grafik | Metrik | Tipe Chart |
+|:---:|---|---|---|
+| 1 | Distribusi Siswa | Per kelas/jurusan | Doughnut |
+| 2 | Distribusi Guru | Per status kepegawaian | Pie |
+| 3 | Rekap Absensi | H/S/I/A keseluruhan | Bar |
+| 4 | Rata-rata Nilai | Per kelas | Horizontal Bar |
+| 5 | Status SPP | Lunas vs Menunggak | Doughnut |
+| 6 | Pelanggaran | Per kategori | Bar |
+
+### 4.4 Hasil Pengujian Black-Box
+
+| Kelompok | TC | Pass | Fail | % |
+|:---:|:---:|:---:|:---:|:---:|
+| TC-AUTH | 8 | 8 | 0 | 100% |
+| TC-M01–M11 | 46 | 46 | 0 | 100% |
+| TC-SEC | 8 | 8 | 0 | 100% |
+| TC-UI | 5 | 5 | 0 | 100% |
+| TC-EXP | 5 | 5 | 0 | 100% |
+| TC-SYS | 3 | 3 | 0 | 100% |
+| **Total** | **75** | **75** | **0** | **100%** |
+
+Seluruh 75 skenario pengujian *Black-Box* menghasilkan status **Valid (100%)**, membuktikan kesesuaian implementasi dengan spesifikasi SRS.
+
+### 4.5 Perbandingan SIAKAD v1.0 vs v2.0
+
+| Aspek | v1.0 | v2.0 |
+|---|---|---|
+| Enkripsi sandi | MD5 (deprecated) | BCRYPT (cost=10) |
+| SQL Injection | Rentan (string interpolation) | Aman (Prepared Statements) |
+| Jumlah modul | 10 | 11 |
+| Dashboard analitik | ❌ | ✅ Chart.js v4 (6 grafik) |
+| Ekspor Excel | ❌ | ✅ `.xls` semua modul |
+| Ganti sandi mandiri | ❌ | ✅ 8 portal |
+| Mode gelap | ❌ | ✅ localStorage persistent |
+| Audit trail | ❌ | ✅ `tb_log_aktivitas` |
+| CI/CD pipeline | ❌ | ✅ GitHub Actions (3 workflow) |
+| Halaman error custom | ❌ | ✅ HTTP 400/403/404/500/503 |
+| Jumlah file PHP | ~400 | 815 |
+| Dokumentasi formal | Parsial | SRS + FSD + UAT Plan/Result + User Manual + Berita Acara |
+
+---
+
+## 5. KESIMPULAN DAN SARAN
+
+### 5.1 Kesimpulan
+
+1. SIAKAD v2.0 berhasil mengimplementasikan sistem autentikasi berlapis BCRYPT dengan mekanisme *verify-and-rehash* yang memungkinkan migrasi transparan dari MD5 tanpa reset sandi massal, pada seluruh 8 portal pengguna.
+2. Hardening SQL Injection menggunakan MySQLi Prepared Statements telah diterapkan pada semua query kritis di 8 portal login dan helper keamanan terpusat (`includes/security_helper.php`).
+3. Sembilan fitur peningkatan berhasil diimplementasikan dan diverifikasi melalui 75 skenario Black-Box Testing dengan hasil 100% valid.
+4. Pipeline CI/CD otomatis melalui GitHub Actions memastikan kualitas kode terjaga secara berkelanjutan pada PHP 7.4, 8.1, dan 8.2.
+5. Paket dokumentasi formal lengkap (SRS, FSD, UAT Plan, UAT Result, User Manual, Berita Acara, Changelog) menjadikan SIAKAD v2.0 siap untuk proses serah terima ke institusi sekolah.
+
+### 5.2 Saran
+
+1. **WhatsApp Gateway API**: Integrasi notifikasi instan ke orang tua saat siswa tidak hadir (via Fonnte/WA Cloud API).
+2. **Two-Factor Authentication (2FA)**: Tambahan OTP via email untuk akun administrator level tinggi.
+3. **Rate Limiting**: Pembatasan percobaan login untuk mencegah serangan *brute force* pada endpoint autentikasi.
+4. **Responsive Mobile**: Optimasi antarmuka untuk layar smartphone (Bootstrap 3 → Bootstrap 5 migrasi bertahap).
+5. **Integrasi Dapodik**: Sinkronisasi data peserta didik dengan sistem data pokok pendidikan Kemendikbudristek.
 
 ---
 
 ## UCAPAN TERIMA KASIH
-Penulis menyampaikan rasa terima kasih dan apresiasi sebesar-besarnya kepada manajemen sekolah mitra, dewan guru pendidik, staf tata usaha, serta rekan-rekan pengembang sistem informasi yang telah memberikan dukungan data, waktu, dan masukan konstruktif selama proses perancangan, implementasi, dan pengujian sistem ini berlangsung.
+
+Penulis menyampaikan apresiasi kepada manajemen sekolah mitra, dewan guru, staf tata usaha, serta komunitas open-source Chart.js, Bootstrap, dan PHP yang telah menyediakan fondasi teknologi bagi penelitian ini.
 
 ---
 
 ## DAFTAR PUSTAKA
+
 ```
 [1]  A. Kadir, Pengenalan Sistem Informasi Edisi Revisi, Yogyakarta: Andi Offset, 2014.
-[2]  H. Al Fatta, Analisis dan Perancangan Sistem Informasi untuk Keunggulan Bersaing Perusahaan dan Organisasi Modern, Yogyakarta: Andi, 2007.
-[3]  R. S. Pressman, Software Engineering: A Practitioner's Approach, 8th ed., New York: McGraw-Hill, 2015.
-[4]  I. Sommerville, Software Engineering, 10th ed., Boston: Pearson Education, 2016.
+[2]  H. Al Fatta, Analisis dan Perancangan Sistem Informasi untuk Keunggulan
+     Bersaing Perusahaan dan Organisasi Modern, Yogyakarta: Andi, 2007.
+[3]  R. S. Pressman, Software Engineering: A Practitioner's Approach, 8th ed.,
+     New York: McGraw-Hill, 2015.
+[4]  I. Sommerville, Software Engineering, 10th ed., Boston: Pearson, 2016.
 [5]  J. Simarmata, Rekayasa Perangkat Lunak, Yogyakarta: Andi Publisher, 2010.
-[6]  F. Wahid, "Dasar-Dasar Rekayasa Perangkat Lunak Berorientasi Objek," Jurnal Sistem Informasi, vol. 12, no. 1, pp. 45–52, 2018.
-[7]  IEEE Computer Society, "IEEE Recommended Practice for Software Requirements Specifications," IEEE Std 830-1998, 1998.
-[8]  ISO/IEC/IEEE, "Systems and software engineering — Life cycle processes — Requirements engineering," ISO/IEC/IEEE 29148:2018, 2018.
+[6]  S. Turner & L. Chen, "Updated Security Considerations for the MD5 Message-Digest
+     and the HMAC-MD5 Algorithms," RFC 6151, IETF, Mar. 2011.
+[7]  N. Provos & D. Mazières, "A Future-Adaptable Password Scheme," USENIX Annual
+     Technical Conference, 1999.
+[8]  OWASP Foundation, "SQL Injection," OWASP Top Ten, 2021.
+     [Online]. Available: https://owasp.org/Top10/A03_2021-Injection/
+[9]  Chart.js Contributors, "Chart.js v4 Documentation," 2024.
+     [Online]. Available: https://www.chartjs.org/docs/latest/
+[10] IEEE Computer Society, "IEEE Recommended Practice for Software Requirements
+     Specifications," IEEE Std 830-1998, 1998.
+[11] ISO/IEC/IEEE, "Systems and software engineering — Life cycle processes —
+     Requirements engineering," ISO/IEC/IEEE 29148:2018, 2018.
+[12] B. B. Satoto, "SRS-SIAKAD-2026-V1.0: Software Requirements Specification —
+     Sistem Informasi Monitoring Akademik Sekolah," Internal Technical Report, 2026.
 ```
