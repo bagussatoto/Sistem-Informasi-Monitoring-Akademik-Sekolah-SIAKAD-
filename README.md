@@ -145,6 +145,10 @@ Sistem dirancang modular untuk mengakomodasi seluruh proses bisnis institusi pen
 - Panel KPI ringkasan real-time (Total Siswa L/P, Tingkat Kehadiran, Rata-rata Nilai Akademik, dan Total Pembayaran Masuk) pada portal **Admin Sekolah**, **Kepala Sekolah**, dan **Admin Utama**.
 - 6 visualisasi grafik interaktif berbasis **Chart.js**: sebaran siswa per kelas (Bar), sebaran per jurusan (Doughnut), rekapitulasi absensi M/S/I/A (Doughnut), distribusi predikat nilai (Bar), tren pembayaran SPP bulanan (Line), dan komposisi gender siswa (Pie).
 
+### 7. Keamanan Akun & Ganti Password Mandiri
+- Fitur **Ganti Kata Sandi Mandiri** (`ganti_password.php`) tersedia di seluruh 8 portal pengguna melalui menu dropdown profil kanan atas.
+- Mendukung verifikasi kata sandi lama (BCRYPT maupun legacy hash), validasi panjang & konfirmasi kata sandi baru, enkripsi **BCRYPT** (`PASSWORD_BCRYPT`), serta pencatatan otomatis ke **Audit Trail** (`tb_log_aktivitas`).
+
 ---
 
 ## 📸 Tangkapan Layar (Screenshots)
