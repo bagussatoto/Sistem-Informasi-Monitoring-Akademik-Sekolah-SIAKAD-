@@ -159,6 +159,7 @@ $npsn = $_SESSION['npsn'];
                       <thead>
                       <div style="padding:1%;">
                           <a href="form_guru.php"><input type="button" class="btn btn-round btn-success" value="Tambah Data Karyawan"/></a>
+                          <a href="export_excel.php?type=karyawan" class="btn btn-round btn-primary"><span class="fa fa-file-excel-o"></span> Ekspor Excel (.xls)</a>
                       </div>
                         <tr>
                           <th>Kode Guru</th>

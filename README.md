@@ -124,6 +124,7 @@ Sistem dirancang modular untuk mengakomodasi seluruh proses bisnis institusi pen
 - Penjadwalan jadwal belajar mengajar otomatis per hari dan jam.
 - Penginputan dan rekapitulasi nilai akademik siswa (tugas, UTS, UAS).
 - Cetak lembar Rapor Capaian Belajar (E-Rapor) format A4 resmi dengan kop sekolah, rekap absensi, dan kolom tanda tangan pengesahan.
+- **Ekspor Data ke Excel (.xls)**: Ekspor langsung data siswa, nilai akademik, rekap absensi, karyawan, dan transaksi SPP ke format Microsoft Excel (`.xls`) lengkap dengan kop lembaga dan pemformatan teks otomatis untuk NISN/NIPD.
 
 ### 2. Presensi & Absensi Siswa
 - Pencatatan kehadiran harian siswa secara berkala (Hadir, Sakit, Izin, Alpa).
@@ -232,7 +233,7 @@ siakad/
 ├── tata_usaha/                  # Modul administrasi & tagihan/keuangan SPP
 ├── wali_kelas/                  # Modul absensi kelas & rapor nilai kelas
 ├── wali_murid/                  # Portal monitoring perkembangan belajar anak
-├── includes/                    # Helper global (security_helper.php untuk Prepared Statements/Validasi, audit_helper.php untuk Audit Trail)
+├── includes/                    # Helper global (security_helper.php, audit_helper.php, excel_helper.php)
 ├── database/                    # Skrip DDL database SQL (sismo_smkit.sql, migration_password_bcrypt.sql, migration_audit_trail.sql, triggers_and_functions.sql)
 ├── docs/                        # Dokumentasi Resmi (SRS, Jurnal Ilmiah, FSD: .pdf, .doc, .md)
 └── asset/                       # Vendor CSS, Fonts, Icons, dan Javascript

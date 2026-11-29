@@ -158,6 +158,7 @@ $npsn=$_SESSION['npsn'];
                       <thead>
                       <div style="padding:1%;">
                           <a href="form_siswa.php"><input type="button" class="btn btn-round btn-success" value="Tambah Data Siswa"/></a>
+                          <a href="export_excel.php?type=siswa" class="btn btn-round btn-primary"><span class="fa fa-file-excel-o"></span> Ekspor Excel (.xls)</a>
                       </div>
                         <tr>
                           <th>NIPD</th>

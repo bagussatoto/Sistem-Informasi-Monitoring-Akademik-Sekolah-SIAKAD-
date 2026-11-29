@@ -159,6 +159,7 @@ $npsn = $_SESSION['npsn'];
                       <thead>
                       <div style="padding:1%;">
                           <a href="form_pembayaran.php"><input type="button" class="btn btn-round btn-info" value="Tambah Tagihan"/></a>
+                          <a href="export_excel.php?type=pembayaran" class="btn btn-round btn-primary"><span class="fa fa-file-excel-o"></span> Ekspor Excel (.xls)</a>
                       </div>
                         <tr>
                           <th>Kode Tagihan</th>
