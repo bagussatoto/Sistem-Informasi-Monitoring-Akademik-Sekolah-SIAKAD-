@@ -1,0 +1,23 @@
+# ============================================================
+# Konfigurasi Apache, Keamanan Direktori & Error Custom — SIAKAD
+# Penulis : Bagus Budi Satoto (Web Developer)
+# Email   : bagusbudi1308@gmail.com
+# ============================================================
+
+# Nonaktifkan directory listing agar struktur folder sensitif terlindungi
+Options -Indexes
+
+# Lindungi file sensitif agar tidak dapat diakses langsung via browser
+<FilesMatch "^\.(htaccess|git)">
+  Require all denied
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Arahkan URL yang tidak ditemukan ke halaman error 404 custom
+  # (bekerja otomatis baik di root domain maupun subdirektori seperti /siakad/)
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^ error.php?code=404 [L,QSA]
+</IfModule>

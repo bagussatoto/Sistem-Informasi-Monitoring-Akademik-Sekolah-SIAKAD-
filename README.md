@@ -149,6 +149,10 @@ Sistem dirancang modular untuk mengakomodasi seluruh proses bisnis institusi pen
 - Fitur **Ganti Kata Sandi Mandiri** (`ganti_password.php`) tersedia di seluruh 8 portal pengguna melalui menu dropdown profil kanan atas.
 - Mendukung verifikasi kata sandi lama (BCRYPT maupun legacy hash), validasi panjang & konfirmasi kata sandi baru, enkripsi **BCRYPT** (`PASSWORD_BCRYPT`), serta pencatatan otomatis ke **Audit Trail** (`tb_log_aktivitas`).
 
+### 8. Halaman 404 & Error Custom + Proteksi Direktori
+- Halaman error custom (`error.php` & `404.php`) yang ramah pengguna untuk status HTTP `400`, `403`, `404`, `500`, dan `503`.
+- Konfigurasi `.htaccess` dengan `Options -Indexes` untuk menonaktifkan directory listing serta pengalihan otomatis URL yang tidak ditemukan ke halaman `404`.
+
 ---
 
 ## 📸 Tangkapan Layar (Screenshots)
