@@ -1,5 +1,6 @@
 <?php 
   include_once("proses/koneksi.php");
+  include_once("../includes/dashboard_helper.php");
   session_start();
   $nama_login = $_SESSION['nama_login'];
   
@@ -23,6 +24,7 @@
 
   $_SESSION['nama_sekolah'] = $nama_login;
   $_SESSION['foto']         = $_SESSION['data_foto'];
+  $dashboard_stats = get_dashboard_stats($conn, null);
 ?>
 
 <!DOCTYPE html>
@@ -198,6 +200,8 @@
                     </div>
                 </div>
              </div>
+
+             <?php render_dashboard_charts_html($dashboard_stats, 'Dashboard Statistik Global Seluruh Sekolah'); ?>
 
              <form class="cmxform" method="POST" action="proses/tambah_informasi.php" enctype="multipart/form-data" >
              <div class="col-md-12 col-sm-12 profile-v1-body">
@@ -428,6 +432,7 @@
 
 
 </script>
+<?php render_dashboard_charts_js($dashboard_stats, '../asset/js/plugins/chart.umd.min.js'); ?>
 <!-- end: Javascript -->
 </body>
 </html>

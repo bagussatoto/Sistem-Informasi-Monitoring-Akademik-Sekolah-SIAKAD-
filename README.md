@@ -141,6 +141,10 @@ Sistem dirancang modular untuk mengakomodasi seluruh proses bisnis institusi pen
 ### 5. Komunikasi & Olah Pesan
 - Modul perpesanan internal antar peran untuk koordinasi cepat antar pihak sekolah dan wali murid.
 
+### 6. Dashboard Grafik Statistik & Analitik (Chart.js)
+- Panel KPI ringkasan real-time (Total Siswa L/P, Tingkat Kehadiran, Rata-rata Nilai Akademik, dan Total Pembayaran Masuk) pada portal **Admin Sekolah**, **Kepala Sekolah**, dan **Admin Utama**.
+- 6 visualisasi grafik interaktif berbasis **Chart.js**: sebaran siswa per kelas (Bar), sebaran per jurusan (Doughnut), rekapitulasi absensi M/S/I/A (Doughnut), distribusi predikat nilai (Bar), tren pembayaran SPP bulanan (Line), dan komposisi gender siswa (Pie).
+
 ---
 
 ## 📸 Tangkapan Layar (Screenshots)
