@@ -1,22 +1,22 @@
 <?php 
 include_once("koneksi.php");
+include_once(__DIR__ . "/../../includes/security_helper.php");
 include_once(__DIR__ . "/../../includes/audit_helper.php");
+
 session_start();
 session_unset();
 session_destroy();
 session_start();
 
-$kode         = isset($_POST['no_id']) ? trim($_POST['no_id']) : '';
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    abort_alert('Metode permintaan tidak valid.', '../../');
+}
+
+$kode         = isset($_POST['no_id']) ? clean_str($_POST['no_id'], 50) : '';
 $raw_password = isset($_POST['password']) ? (string)$_POST['password'] : '';
 
-if (empty($kode) || empty($raw_password)) {
-    echo "
-    <script>
-      alert('Mohon isi ID Pengguna dan Kata Sandi!');
-      window.location = '../../';
-    </script>
-    ";
-    exit;
+if ($kode === '' || $raw_password === '' || strlen($raw_password) > 128) {
+    abort_alert('Mohon isi ID Pengguna dan Kata Sandi dengan benar!', '../../');
 }
 
 /**
@@ -26,14 +26,13 @@ if (empty($kode) || empty($raw_password)) {
  * 3. MD5 20-karakter (Truncated hash dari skema lama tb_siswa)
  * 4. Plain-text (Kompatibilitas data demo basis data awal)
  * 
- * Jika autentikasi berhasil melalui layer lama, otomatis re-hash ke BCRYPT.
+ * Jika autentikasi berhasil melalui layer lama, otomatis re-hash ke BCRYPT via Prepared Statement.
  * Penulis: Bagus Budi Satoto (Web Developer) | Email: bagusbudi1308@gmail.com
  */
 function verify_and_rehash($raw_password, $stored_hash, $update_callback = null) {
     if (empty($stored_hash)) {
         return false;
     }
-    // 1. Cek BCRYPT native
     if (password_verify($raw_password, $stored_hash)) {
         if (password_needs_rehash($stored_hash, PASSWORD_BCRYPT) && is_callable($update_callback)) {
             $new_hash = password_hash($raw_password, PASSWORD_BCRYPT);
@@ -41,24 +40,7 @@ function verify_and_rehash($raw_password, $stored_hash, $update_callback = null)
         }
         return true;
     }
-    // 2. Cek backward-compatibility MD5 32 karakter
-    if (md5($raw_password) === $stored_hash) {
-        if (is_callable($update_callback)) {
-            $new_hash = password_hash($raw_password, PASSWORD_BCRYPT);
-            call_user_func($update_callback, $new_hash);
-        }
-        return true;
-    }
-    // 3. Cek backward-compatibility MD5 terpotong 20 karakter
-    if (substr(md5($raw_password), 0, 20) === $stored_hash) {
-        if (is_callable($update_callback)) {
-            $new_hash = password_hash($raw_password, PASSWORD_BCRYPT);
-            call_user_func($update_callback, $new_hash);
-        }
-        return true;
-    }
-    // 4. Cek backward-compatibility plain-text
-    if ($raw_password === $stored_hash) {
+    if (md5($raw_password) === $stored_hash || substr(md5($raw_password), 0, 20) === $stored_hash || $raw_password === $stored_hash) {
         if (is_callable($update_callback)) {
             $new_hash = password_hash($raw_password, PASSWORD_BCRYPT);
             call_user_func($update_callback, $new_hash);
@@ -68,38 +50,28 @@ function verify_and_rehash($raw_password, $stored_hash, $update_callback = null)
     return false;
 }
 
-$kode_safe = mysqli_real_escape_string($conn, $kode);
-
-// 1. Verifikasi Admin Sekolah (tb_sekolah)
-$sql_sekolah = mysqli_query($conn, "SELECT * FROM tb_sekolah WHERE npsn = '$kode_safe'");
-if ($sql_sekolah && mysqli_num_rows($sql_sekolah) > 0) {
-    $data_sekolah = mysqli_fetch_array($sql_sekolah);
+// 1. Verifikasi Admin Sekolah (tb_sekolah) dengan Prepared Statement
+$data_sekolah = db_fetch_one($conn, "SELECT * FROM tb_sekolah WHERE npsn = ?", "s", [$kode]);
+if ($data_sekolah) {
     if (verify_and_rehash($raw_password, $data_sekolah['password'], function($new_hash) use ($conn, $data_sekolah) {
-        $clean_hash = mysqli_real_escape_string($conn, $new_hash);
-        mysqli_query($conn, "UPDATE tb_sekolah SET password = '$clean_hash' WHERE npsn = '".$data_sekolah['npsn']."'");
+        db_execute($conn, "UPDATE tb_sekolah SET password = ? WHERE npsn = ?", "ss", [$new_hash, $data_sekolah['npsn']]);
     })) {
+        session_regenerate_id(true);
         $_SESSION['npsn'] = $kode;
         $_SESSION['nama_login'] = $data_sekolah['nama_sekolah'];
         $_SESSION['role_login'] = 'Admin Sekolah';
         catat_log($conn, 'LOGIN', 'Autentikasi', 'Login berhasil ke portal Admin Sekolah (' . $data_sekolah['nama_sekolah'] . ')', $kode, $data_sekolah['nama_sekolah'], 'Admin Sekolah', $kode);
-        echo "
-        <script>
-          alert('Login Berhasil');
-          window.location = '../';
-        </script>
-        ";
-        exit;
+        abort_alert('Login Berhasil', '../');
     }
 }
 
-// 2. Verifikasi Karyawan (Kepala Sekolah, BK, Tata Usaha, Wali Kelas)
-$sql_karyawan = mysqli_query($conn, "SELECT * FROM tb_karyawan WHERE kode_guru = '$kode_safe'");
-if ($sql_karyawan && mysqli_num_rows($sql_karyawan) > 0) {
-    $data_karyawan = mysqli_fetch_array($sql_karyawan);
+// 2. Verifikasi Karyawan (Kepala Sekolah, BK, Tata Usaha, Wali Kelas) dengan Prepared Statement
+$data_karyawan = db_fetch_one($conn, "SELECT * FROM tb_karyawan WHERE kode_guru = ?", "s", [$kode]);
+if ($data_karyawan) {
     if (verify_and_rehash($raw_password, $data_karyawan['password'], function($new_hash) use ($conn, $data_karyawan) {
-        $clean_hash = mysqli_real_escape_string($conn, $new_hash);
-        mysqli_query($conn, "UPDATE tb_karyawan SET password = '$clean_hash' WHERE kode_guru = '".$data_karyawan['kode_guru']."'");
+        db_execute($conn, "UPDATE tb_karyawan SET password = ? WHERE kode_guru = ?", "ss", [$new_hash, $data_karyawan['kode_guru']]);
     })) {
+        session_regenerate_id(true);
         $_SESSION['kode_guru'] = $kode;
         $_SESSION['nama_login'] = $data_karyawan['nama_karyawan'];
         $_SESSION['npsn']  = $data_karyawan['npsn'];
@@ -107,56 +79,29 @@ if ($sql_karyawan && mysqli_num_rows($sql_karyawan) > 0) {
         $role = $data_karyawan['status_kepegawaian'];
         $_SESSION['role_login'] = $role;
         catat_log($conn, 'LOGIN', 'Autentikasi', 'Login berhasil ke portal ' . $role . ' oleh ' . $data_karyawan['nama_karyawan'], $kode, $data_karyawan['nama_karyawan'], $role, $data_karyawan['npsn']);
+
         if ($role == "Kepala Sekolah") {
-            echo "
-            <script>
-              alert('Login Berhasil');
-              window.location = '../../kepala_sekolah';
-            </script>
-            ";
+            abort_alert('Login Berhasil', '../../kepala_sekolah');
         } elseif ($role == "BK") {
-            echo "
-            <script>
-              alert('Login Berhasil');
-              window.location = '../../bk/';
-            </script>
-            ";
+            abort_alert('Login Berhasil', '../../bk/');
         } elseif ($role == "Tata Usaha") {
-            echo "
-            <script>
-              alert('Login Berhasil');
-              window.location = '../../tata_usaha/';
-            </script>
-            ";
+            abort_alert('Login Berhasil', '../../tata_usaha/');
         } elseif ($role == "Wali Kelas") {
-            echo "
-            <script>
-              alert('Login Berhasil');
-              window.location = '../../wali_kelas/';
-            </script>
-            ";
+            abort_alert('Login Berhasil', '../../wali_kelas/');
         } else {
-            echo "
-            <script>
-              alert('Login Berhasil');
-              window.location = '../../';
-            </script>
-            ";
+            abort_alert('Login Berhasil', '../../');
         }
-        exit;
     }
 }
 
-// 3. Verifikasi Siswa / Wali Murid (tb_siswa)
-$sql_siswa = mysqli_query($conn, "SELECT * FROM tb_siswa WHERE nipd = '$kode_safe'");
-if ($sql_siswa && mysqli_num_rows($sql_siswa) > 0) {
-    $data_siswa = mysqli_fetch_array($sql_siswa);
-
+// 3. Verifikasi Siswa / Wali Murid (tb_siswa) dengan Prepared Statement
+$data_siswa = db_fetch_one($conn, "SELECT * FROM tb_siswa WHERE nipd = ?", "s", [$kode]);
+if ($data_siswa) {
     // Cek password wali murid
     if (verify_and_rehash($raw_password, $data_siswa['password_wali'], function($new_hash) use ($conn, $data_siswa) {
-        $clean_hash = mysqli_real_escape_string($conn, $new_hash);
-        mysqli_query($conn, "UPDATE tb_siswa SET password_wali = '$clean_hash' WHERE nipd = '".$data_siswa['nipd']."'");
+        db_execute($conn, "UPDATE tb_siswa SET password_wali = ? WHERE nipd = ?", "ss", [$new_hash, $data_siswa['nipd']]);
     })) {
+        session_regenerate_id(true);
         $_SESSION['nipd'] = $data_siswa['nipd'];
         $_SESSION['nama_login'] = $data_siswa['nama_siswa'];
         $_SESSION['npsn']  = $data_siswa['npsn'];
@@ -168,9 +113,9 @@ if ($sql_siswa && mysqli_num_rows($sql_siswa) > 0) {
 
     // Cek password siswa mandiri
     if (verify_and_rehash($raw_password, $data_siswa['password_siswa'], function($new_hash) use ($conn, $data_siswa) {
-        $clean_hash = mysqli_real_escape_string($conn, $new_hash);
-        mysqli_query($conn, "UPDATE tb_siswa SET password_siswa = '$clean_hash' WHERE nipd = '".$data_siswa['nipd']."'");
+        db_execute($conn, "UPDATE tb_siswa SET password_siswa = ? WHERE nipd = ?", "ss", [$new_hash, $data_siswa['nipd']]);
     })) {
+        session_regenerate_id(true);
         $_SESSION['nipd'] = $data_siswa['nipd'];
         $_SESSION['nama_login'] = $data_siswa['nama_siswa'];
         $_SESSION['npsn']  = $data_siswa['npsn'];
@@ -181,14 +126,13 @@ if ($sql_siswa && mysqli_num_rows($sql_siswa) > 0) {
     }
 }
 
-// 4. Verifikasi Administrator Utama (tb_admin)
-$sql_admin = mysqli_query($conn, "SELECT * FROM tb_admin WHERE nama_admin = '$kode_safe'");
-if ($sql_admin && mysqli_num_rows($sql_admin) > 0) {
-    $data_admin = mysqli_fetch_array($sql_admin);
+// 4. Verifikasi Administrator Utama (tb_admin) dengan Prepared Statement
+$data_admin = db_fetch_one($conn, "SELECT * FROM tb_admin WHERE nama_admin = ?", "s", [$kode]);
+if ($data_admin) {
     if (verify_and_rehash($raw_password, $data_admin['password'], function($new_hash) use ($conn, $data_admin) {
-        $clean_hash = mysqli_real_escape_string($conn, $new_hash);
-        mysqli_query($conn, "UPDATE tb_admin SET password = '$clean_hash' WHERE id_admin = '".$data_admin['id_admin']."'");
+        db_execute($conn, "UPDATE tb_admin SET password = ? WHERE id_admin = ?", "ss", [$new_hash, $data_admin['id_admin']]);
     })) {
+        session_regenerate_id(true);
         $_SESSION['nama_login'] = $data_admin['nama_admin'];
         $_SESSION['data_foto']  = $data_admin['foto'];
         $_SESSION['role_login'] = 'Admin Utama';
@@ -200,10 +144,5 @@ if ($sql_admin && mysqli_num_rows($sql_admin) > 0) {
 
 // Jika autentikasi gagal
 catat_log($conn, 'LOGIN_GAGAL', 'Autentikasi', 'Percobaan login gagal dengan ID Pengguna: ' . $kode, $kode, 'Tidak Dikenal', 'Guest', null);
-echo "
-<script>
-  alert('Login Gagal, ID Pengguna atau Password Tidak Sesuai!');
-  window.location = '../../';
-</script>
-";
+abort_alert('Login Gagal, ID Pengguna atau Password Tidak Sesuai!', '../../');
 ?>

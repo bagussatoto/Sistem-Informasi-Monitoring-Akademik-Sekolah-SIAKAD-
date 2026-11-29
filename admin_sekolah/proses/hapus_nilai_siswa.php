@@ -1,37 +1,21 @@
 <?php 
-	include_once("koneksi.php");
-	include_once(__DIR__ . "/../../includes/audit_helper.php");
-	session_start();
+include_once("koneksi.php");
+include_once(__DIR__ . "/../../includes/security_helper.php");
+include_once(__DIR__ . "/../../includes/audit_helper.php");
 
+$npsn = require_session_npsn('../');
+$id   = isset($_GET['id']) ? clean_str($_GET['id'], 50) : '';
 
-	     $id        	   = $_GET['id'];
-		 $npsn			   = $_SESSION['npsn'];
-					
-         $sql =mysqli_query($conn,"DELETE from tb_nilai_akademik WHERE id_nilai='$id' and npsn='$npsn'");
-								
-
-if ($sql) {
-	catat_log($conn, 'HAPUS', 'Nilai Akademik', 'Menghapus data nilai ID: ' . $id);
-	echo "
-            <script>
-              alert('Data Berhasil Dihapus');
-              window.location = '../data_nilai_siswa.php';
-            </script>
-            ";
+if ($id === '') {
+    abort_alert('ID Nilai tidak valid!', '../data_nilai_siswa.php');
 }
 
-else{
+$ok = db_execute($conn, "DELETE FROM tb_nilai_akademik WHERE id_nilai = ? AND npsn = ?", "ss", [$id, $npsn]);
 
-	echo "
-			<script>
-	  		alert('Data Gagal Dihapus');
-	  		window.location = '../data_nilai_siswa.php';
-			</script>
-			";	
-}							
-
-
-      
-         									
-	
- ?>
+if ($ok) {
+    catat_log($conn, 'HAPUS', 'Nilai Akademik', 'Menghapus data nilai ID: ' . $id);
+    abort_alert('Data Berhasil Dihapus', '../data_nilai_siswa.php');
+} else {
+    abort_alert('Data Gagal Dihapus', '../data_nilai_siswa.php');
+}
+?>

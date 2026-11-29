@@ -186,7 +186,9 @@ Sistem SIAKAD dirancang dengan arsitektur web berlapis yang efisien, berkecepata
 ### 2. Komponen Perangkat Lunak (Software Stack)
 - **Runtime Backend**: Native PHP (Kompatibel PHP 5.6 hingga PHP 7.x).
   - Ekstensi wajib: `mysqli` (database), `session` (autentikasi), `fileinfo` & `gd` (pemrosesan foto profil siswa/guru).
-- **Keamanan Kredensial**: Hashing Kata Sandi berbasis standar industri **BCRYPT** (`PASSWORD_BCRYPT` dengan *unique random salt* & *adaptive work factor*). Dilengkapi arsitektur *Seamless Hybrid Migration* yang secara otomatis dan transparan meng-upgrade hash MD5/demo lama menjadi BCRYPT saat pengguna login pertama kali.
+- **Keamanan Kredensial & Input**:
+  - Hashing Kata Sandi berbasis standar industri **BCRYPT** (`PASSWORD_BCRYPT` dengan *unique random salt* & *adaptive work factor*), dilengkapi *Seamless Hybrid Migration* dari MD5 lama.
+  - Perlindungan SQL Injection via **MySQLi Prepared Statements** (`includes/security_helper.php`), validasi tipe/rentang input *server-side*, validasi unggahan gambar (MIME/header verification), *session regeneration*, serta **Audit Trail** (`includes/audit_helper.php`).
 - **Database Management System (DBMS)**: MySQL 5.7+ / MariaDB 10.3+ (Karakter set: `utf8mb4_general_ci`).
 - **Web Server Engine**: Apache HTTP Server 2.4+ (mendukung modul `mod_rewrite` dan berkas `.htaccess`).
 - **Frontend Framework & UI Components**:
@@ -230,7 +232,7 @@ siakad/
 ├── tata_usaha/                  # Modul administrasi & tagihan/keuangan SPP
 ├── wali_kelas/                  # Modul absensi kelas & rapor nilai kelas
 ├── wali_murid/                  # Portal monitoring perkembangan belajar anak
-├── includes/                    # Helper global (audit_helper.php untuk Log Aktivitas / Audit Trail)
+├── includes/                    # Helper global (security_helper.php untuk Prepared Statements/Validasi, audit_helper.php untuk Audit Trail)
 ├── database/                    # Skrip DDL database SQL (sismo_smkit.sql, migration_password_bcrypt.sql, migration_audit_trail.sql, triggers_and_functions.sql)
 ├── docs/                        # Dokumentasi Resmi (SRS, Jurnal Ilmiah, FSD: .pdf, .doc, .md)
 └── asset/                       # Vendor CSS, Fonts, Icons, dan Javascript

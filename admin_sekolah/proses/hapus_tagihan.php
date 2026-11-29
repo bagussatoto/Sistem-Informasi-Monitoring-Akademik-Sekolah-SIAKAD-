@@ -1,36 +1,21 @@
 <?php 
-	include_once("koneksi.php");
-	session_start();
+include_once("koneksi.php");
+include_once(__DIR__ . "/../../includes/security_helper.php");
+include_once(__DIR__ . "/../../includes/audit_helper.php");
 
+$npsn       = require_session_npsn('../');
+$id_tagihan = isset($_GET['id']) ? clean_str($_GET['id'], 50) : '';
 
-					$id_tagihan        	   = $_GET['id'];
-					$npsn				   = $_SESSION['npsn'];
-					
-					
-         $sql =mysqli_query($conn,"DELETE from tb_tagihan WHERE id_tagihan='$id_tagihan' and npsn ='$npsn'")or die(mysqli_error());
-								
-
-if ($sql) {
-	echo "
-	<script>
-	  alert('Data Berhasil Dihapus');
-	  window.location = '../data_tagihan.php';
-	</script>
-	";
+if ($id_tagihan === '') {
+    abort_alert('ID Tagihan tidak valid!', '../data_tagihan.php');
 }
 
-else{
+$ok = db_execute($conn, "DELETE FROM tb_tagihan WHERE id_tagihan = ? AND npsn = ?", "ss", [$id_tagihan, $npsn]);
 
-	echo "
-	<script>
-	  alert('Data Gagal Dihapus');
-	  window.location = '../data_tagihan.php';
-	</script>
-	";	
-}							
-
-
-      
-         									
-	
- ?>
+if ($ok) {
+    catat_log($conn, 'HAPUS', 'Keuangan & SPP', 'Menghapus master tagihan ID: ' . $id_tagihan);
+    abort_alert('Data Berhasil Dihapus', '../data_tagihan.php');
+} else {
+    abort_alert('Data Gagal Dihapus', '../data_tagihan.php');
+}
+?>

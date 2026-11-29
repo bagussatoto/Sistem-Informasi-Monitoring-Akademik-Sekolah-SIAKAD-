@@ -1,72 +1,55 @@
 <?php 
-  include_once("koneksi.php");
-  include_once(__DIR__ . "/../../includes/audit_helper.php");
-  session_start();
-  $npsn = $_SESSION['npsn'];
+include_once("koneksi.php");
+include_once(__DIR__ . "/../../includes/security_helper.php");
+include_once(__DIR__ . "/../../includes/audit_helper.php");
 
-  $nama_siswa   = $_POST['nama_siswa'];
-  $sql_siswa    = mysqli_query($conn,"SELECT * FROM tb_siswa where nama_siswa ='$nama_siswa' and npsn='$npsn'");
-  $data_siswa   = mysqli_fetch_array($sql_siswa);
+$npsn = require_session_npsn('../');
 
-  $nama_tagihan = $_POST['nama_tagihan'];
-  $sql_tagihan  = mysqli_query($conn,"SELECT * FROM tb_tagihan where nama_tagihan ='$nama_tagihan' and npsn='$npsn'");
-  $data_tagihan = mysqli_fetch_array($sql_tagihan);
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    abort_alert('Metode permintaan tidak valid.', '../data_administrasi.php');
+}
 
-          $id_tagihan         = $data_tagihan['id_tagihan'];
-          $nipd               = $data_siswa['nipd'];
-          $id_pembayaran      = $id_tagihan.$nipd;
-          $nominal_tagihan    = $_POST['nominal_tagihan']; 
-          $nominal_pembayaran = $_POST['nominal_pembayaran']; 
-          $kode1              = str_replace('Rp.','',$nominal_tagihan);
-          $kode12             = str_replace('.','',$kode1);
-          $kode2              = str_replace('Rp.','',$nominal_pembayaran);
-          $kode22             = str_replace('.','',$kode2);
+$missing = validate_required_fields($_POST, ['nama_siswa', 'nama_tagihan', 'nominal_tagihan', 'nominal_pembayaran', 'tanggal_pembayaran']);
+if (!empty($missing)) {
+    abort_alert('Validasi Gagal: Mohon lengkapi seluruh kolom pembayaran (' . implode(', ', $missing) . ').', '../form_pembayaran.php');
+}
 
-          $hasil = $kode12 - $kode22;
-          if($hasil == 0){
+$nama_siswa         = clean_str($_POST['nama_siswa'], 100);
+$nama_tagihan       = clean_str($_POST['nama_tagihan'], 100);
+$tanggal_pembayaran = clean_str($_POST['tanggal_pembayaran'], 30);
 
-            $hasil = "Lunas";
+$data_siswa   = db_fetch_one($conn, "SELECT nipd FROM tb_siswa WHERE nama_siswa = ? AND npsn = ?", "ss", [$nama_siswa, $npsn]);
+$data_tagihan = db_fetch_one($conn, "SELECT id_tagihan FROM tb_tagihan WHERE nama_tagihan = ? AND npsn = ?", "ss", [$nama_tagihan, $npsn]);
 
-          }
-          elseif($hasil > 0){
+if (!$data_siswa || !$data_tagihan) {
+    abort_alert('Validasi Gagal: Data Siswa atau Tagihan tidak ditemukan.', '../form_pembayaran.php');
+}
 
-            $hasil = $hasil;
+$id_tagihan    = $data_tagihan['id_tagihan'];
+$nipd          = $data_siswa['nipd'];
+$id_pembayaran = $id_tagihan . $nipd;
 
-          }
-          else{
-            
-            $hasil = $hasil;
-            
-          }
+$kode12 = (int)preg_replace('/[^0-9]/', '', $_POST['nominal_tagihan']);
+$kode22 = (int)preg_replace('/[^0-9]/', '', $_POST['nominal_pembayaran']);
 
-          $tanggal_pembayaran = $_POST['tanggal_pembayaran'];
-          $keterangan         = $hasil;
-					
-         $sql =mysqli_query($conn,"insert into tb_pembayaran values ('$id_pembayaran','$id_tagihan','$nipd','$kode22','$tanggal_pembayaran','$keterangan','$npsn');");
-								
-								
+if ($kode22 <= 0) {
+    abort_alert('Validasi Gagal: Nominal pembayaran harus lebih besar dari Rp 0.', '../form_pembayaran.php');
+}
 
-					if($sql){
-            catat_log($conn, 'TAMBAH', 'Keuangan & SPP', "Input pembayaran tagihan '$nama_tagihan' untuk siswa $nama_siswa (NIPD: $nipd) sebesar Rp. " . number_format($kode22, 0, ',', '.'));
+$hasil      = $kode12 - $kode22;
+$keterangan = ($hasil <= 0) ? "Lunas" : (string)$hasil;
 
-            
-            echo "
-            <script>
-              alert('Data Berhasil Ditambahkan');
-              window.location = '../data_administrasi.php';
-            </script>
-            ";
-           
-          }
-          elseif(!$sql){
+$ok = db_execute(
+    $conn,
+    "INSERT INTO tb_pembayaran (id_pembayaran, id_tagihan, nipd, nominal_pembayaran, tanggal_pembayaran, keterangan_bayar, npsn) VALUES (?, ?, ?, ?, ?, ?, ?)",
+    "sssisss",
+    [$id_pembayaran, $id_tagihan, $nipd, $kode22, $tanggal_pembayaran, $keterangan, $npsn]
+);
 
-            
-
-          }
-	
-	
- ?>
-
-
-</body>
-</html>
+if ($ok) {
+    catat_log($conn, 'TAMBAH', 'Keuangan & SPP', "Input pembayaran tagihan '$nama_tagihan' untuk siswa $nama_siswa (NIPD: $nipd) sebesar Rp. " . number_format($kode22, 0, ',', '.'));
+    abort_alert('Data Pembayaran Berhasil Ditambahkan', '../data_administrasi.php');
+} else {
+    abort_alert('Gagal menyimpan pembayaran (kemungkinan tagihan siswa ini sudah dibayar).', '../data_administrasi.php');
+}
+?>

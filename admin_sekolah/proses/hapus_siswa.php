@@ -1,37 +1,21 @@
 <?php 
-	include_once("koneksi.php");
-	include_once(__DIR__ . "/../../includes/audit_helper.php");
-	session_start();
+include_once("koneksi.php");
+include_once(__DIR__ . "/../../includes/security_helper.php");
+include_once(__DIR__ . "/../../includes/audit_helper.php");
 
+$npsn = require_session_npsn('../');
+$id   = isset($_GET['id']) ? clean_str($_GET['id'], 20) : '';
 
-					$id        	   = $_GET['id'];
-					$npsn					 = $_SESSION['npsn'];
-					
-         $sql =mysqli_query($conn,"DELETE from tb_siswa WHERE nipd='$id' and npsn='$npsn'");
-								
-
-if ($sql) {
-	catat_log($conn, 'HAPUS', 'Data Siswa', 'Menghapus data siswa NIPD: ' . $id);
-	echo "
-	<script>
-	  alert('Data Berhasil Dihapus');
-	  window.location = '../data_siswa.php';
-	</script>
-	";
+if ($id === '') {
+    abort_alert('ID Siswa tidak valid!', '../data_siswa.php');
 }
 
-else{
+$ok = db_execute($conn, "DELETE FROM tb_siswa WHERE nipd = ? AND npsn = ?", "ss", [$id, $npsn]);
 
-	echo "
-	<script>
-	  alert('Data Gagal Dihapus Data Sedang Digunakan');
-	  window.location = '../data_siswa.php';
-	</script>
-	";	
-}							
-
-
-      
-         									
-	
- ?>
+if ($ok) {
+    catat_log($conn, 'HAPUS', 'Data Siswa', 'Menghapus data siswa NIPD: ' . $id);
+    abort_alert('Data Berhasil Dihapus', '../data_siswa.php');
+} else {
+    abort_alert('Data Gagal Dihapus, Data Sedang Digunakan', '../data_siswa.php');
+}
+?>
