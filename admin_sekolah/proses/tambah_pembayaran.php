@@ -1,5 +1,6 @@
 <?php 
   include_once("koneksi.php");
+  include_once(__DIR__ . "/../../includes/audit_helper.php");
   session_start();
   $npsn = $_SESSION['npsn'];
 
@@ -46,6 +47,7 @@
 								
 
 					if($sql){
+            catat_log($conn, 'TAMBAH', 'Keuangan & SPP', "Input pembayaran tagihan '$nama_tagihan' untuk siswa $nama_siswa (NIPD: $nipd) sebesar Rp. " . number_format($kode22, 0, ',', '.'));
 
             
             echo "

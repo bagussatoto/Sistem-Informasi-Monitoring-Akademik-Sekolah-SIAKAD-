@@ -6,10 +6,12 @@ if(!isset($_SESSION['npsn']) || empty($_SESSION['npsn'])){
 }
 
 include_once("proses/koneksi.php");
+include_once(__DIR__ . "/../includes/audit_helper.php");
 
 $npsn = $_SESSION['npsn'];
 $nipd = isset($_GET['nipd']) ? mysqli_real_escape_string($conn, $_GET['nipd']) : '';
 $semester_filter = isset($_GET['semester']) ? mysqli_real_escape_string($conn, $_GET['semester']) : '';
+catat_log($conn, 'CETAK', 'E-Rapor', 'Mencetak Rapor Siswa NIPD: ' . $nipd . ($semester_filter ? " (Semester $semester_filter)" : ''));
 
 // 1. Ambil Data Sekolah
 $sql_sek = "SELECT * FROM tb_sekolah WHERE npsn = '$npsn'";

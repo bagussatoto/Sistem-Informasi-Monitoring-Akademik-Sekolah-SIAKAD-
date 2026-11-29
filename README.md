@@ -230,7 +230,8 @@ siakad/
 ├── tata_usaha/                  # Modul administrasi & tagihan/keuangan SPP
 ├── wali_kelas/                  # Modul absensi kelas & rapor nilai kelas
 ├── wali_murid/                  # Portal monitoring perkembangan belajar anak
-├── database/                    # Skrip DDL database SQL (sismo_smkit.sql, migration_password_bcrypt.sql, triggers_and_functions.sql)
+├── includes/                    # Helper global (audit_helper.php untuk Log Aktivitas / Audit Trail)
+├── database/                    # Skrip DDL database SQL (sismo_smkit.sql, migration_password_bcrypt.sql, migration_audit_trail.sql, triggers_and_functions.sql)
 ├── docs/                        # Dokumentasi Resmi (SRS, Jurnal Ilmiah, FSD: .pdf, .doc, .md)
 └── asset/                       # Vendor CSS, Fonts, Icons, dan Javascript
 ```
@@ -268,8 +269,9 @@ mysql -u root -p sismo_smkit < database/sismo_smkit.sql
 # (Opsional) Pasang Stored Functions & Triggers untuk otomasi hitung nilai akhir & status SPP
 mysql -u root -p sismo_smkit < database/triggers_and_functions.sql
 
-# Jika memperbarui dari database lama, jalankan migrasi kolom password ke VARCHAR(255) untuk BCRYPT
+# Jika memperbarui dari database lama, jalankan migrasi kolom password BCRYPT & tabel Audit Trail
 mysql -u root -p sismo_smkit < database/migration_password_bcrypt.sql
+mysql -u root -p sismo_smkit < database/migration_audit_trail.sql
 ```
 
 #### Metode B: Melalui antarmuka phpMyAdmin

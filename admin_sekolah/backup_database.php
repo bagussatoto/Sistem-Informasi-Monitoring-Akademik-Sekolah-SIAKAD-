@@ -18,6 +18,7 @@
  */
 
 include_once("proses/koneksi.php");
+include_once(__DIR__ . "/../includes/audit_helper.php");
 session_start();
 
 // ── Proteksi sesi ─────────────────────────────────────────
@@ -38,6 +39,7 @@ if (isset($_GET['action']) && $_GET['action'] === 'download') {
 
     $timestamp  = date('Ymd_His');
     $filename   = 'siakad_backup_' . $timestamp . '.sql';
+    catat_log($conn, 'BACKUP', 'Backup Database', 'Mengunduh cadangan basis data: ' . $filename, $npsn, $_SESSION['nama_login'] ?? 'Admin Sekolah', 'Admin Sekolah', $npsn);
 
     // Coba metode 1: mysqldump via exec()
     $mysqldump_path = 'mysqldump'; // ubah ke path absolut jika perlu, misal: 'C:/xampp/mysql/bin/mysqldump'

@@ -134,7 +134,8 @@ $nama_sekolah   = $_SESSION['nama_login'];
 
                   
                   
-                  <li><a href="backup_database.php"><span class="fa fa-database"></span> Backup Database</a></li>
+                  <li><a href="log_aktivitas.php"><span class="fa fa-history"></span> Log Aktivitas</a></li>
+                    <li><a href="backup_database.php"><span class="fa fa-database"></span> Backup Database</a></li>
                     <li><a href="tentang.php">Tentang Aplikasi</a></li>
                   </ul>
                 </div>
@@ -797,7 +798,8 @@ $nama_sekolah   = $_SESSION['nama_login'];
 
               
               
-              <li><a href="backup_database.php"><span class="fa fa-database"></span> Backup Database</a></li>
+              <li><a href="log_aktivitas.php"><span class="fa fa-history"></span> Log Aktivitas</a></li>
+                    <li><a href="backup_database.php"><span class="fa fa-database"></span> Backup Database</a></li>
                     <li><a href="tentang.php">Tentang Aplikasi</a></li>
                   </ul>
             </div>

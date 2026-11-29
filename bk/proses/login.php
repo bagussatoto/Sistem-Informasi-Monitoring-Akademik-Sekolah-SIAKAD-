@@ -1,5 +1,6 @@
 <?php 
 include_once("koneksi.php");
+include_once(__DIR__ . "/../../includes/audit_helper.php");
 session_start();
 session_unset();
 session_destroy();
@@ -79,6 +80,8 @@ if ($sql_sekolah && mysqli_num_rows($sql_sekolah) > 0) {
     })) {
         $_SESSION['npsn'] = $kode;
         $_SESSION['nama_login'] = $data_sekolah['nama_sekolah'];
+        $_SESSION['role_login'] = 'Admin Sekolah';
+        catat_log($conn, 'LOGIN', 'Autentikasi', 'Login berhasil ke portal Admin Sekolah (' . $data_sekolah['nama_sekolah'] . ')', $kode, $data_sekolah['nama_sekolah'], 'Admin Sekolah', $kode);
         echo "
         <script>
           alert('Login Berhasil');
@@ -102,6 +105,8 @@ if ($sql_karyawan && mysqli_num_rows($sql_karyawan) > 0) {
         $_SESSION['npsn']  = $data_karyawan['npsn'];
 
         $role = $data_karyawan['status_kepegawaian'];
+        $_SESSION['role_login'] = $role;
+        catat_log($conn, 'LOGIN', 'Autentikasi', 'Login berhasil ke portal ' . $role . ' oleh ' . $data_karyawan['nama_karyawan'], $kode, $data_karyawan['nama_karyawan'], $role, $data_karyawan['npsn']);
         if ($role == "Kepala Sekolah") {
             echo "
             <script>
@@ -155,6 +160,8 @@ if ($sql_siswa && mysqli_num_rows($sql_siswa) > 0) {
         $_SESSION['nipd'] = $data_siswa['nipd'];
         $_SESSION['nama_login'] = $data_siswa['nama_siswa'];
         $_SESSION['npsn']  = $data_siswa['npsn'];
+        $_SESSION['role_login'] = 'Wali Murid';
+        catat_log($conn, 'LOGIN', 'Autentikasi', 'Login berhasil ke portal Wali Murid siswa: ' . $data_siswa['nama_siswa'], $data_siswa['nipd'], 'Wali dari ' . $data_siswa['nama_siswa'], 'Wali Murid', $data_siswa['npsn']);
         header("location:../../wali_murid/");
         exit;
     }
@@ -167,6 +174,8 @@ if ($sql_siswa && mysqli_num_rows($sql_siswa) > 0) {
         $_SESSION['nipd'] = $data_siswa['nipd'];
         $_SESSION['nama_login'] = $data_siswa['nama_siswa'];
         $_SESSION['npsn']  = $data_siswa['npsn'];
+        $_SESSION['role_login'] = 'Siswa';
+        catat_log($conn, 'LOGIN', 'Autentikasi', 'Login berhasil ke portal Siswa oleh ' . $data_siswa['nama_siswa'], $data_siswa['nipd'], $data_siswa['nama_siswa'], 'Siswa', $data_siswa['npsn']);
         header("location:../../siswa/");
         exit;
     }
@@ -182,12 +191,15 @@ if ($sql_admin && mysqli_num_rows($sql_admin) > 0) {
     })) {
         $_SESSION['nama_login'] = $data_admin['nama_admin'];
         $_SESSION['data_foto']  = $data_admin['foto'];
+        $_SESSION['role_login'] = 'Admin Utama';
+        catat_log($conn, 'LOGIN', 'Autentikasi', 'Login berhasil ke portal Admin Utama', $data_admin['nama_admin'], $data_admin['nama_admin'], 'Admin Utama', null);
         header("location:../../admin_utama/");
         exit;
     }
 }
 
 // Jika autentikasi gagal
+catat_log($conn, 'LOGIN_GAGAL', 'Autentikasi', 'Percobaan login gagal dengan ID Pengguna: ' . $kode, $kode, 'Tidak Dikenal', 'Guest', null);
 echo "
 <script>
   alert('Login Gagal, ID Pengguna atau Password Tidak Sesuai!');

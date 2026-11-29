@@ -691,6 +691,31 @@ ALTER TABLE `tb_siswa`
 ALTER TABLE `tb_tagihan`
   ADD CONSTRAINT `FK_tb_tagihan_tb_kelas` FOREIGN KEY (`id_kelas`) REFERENCES `tb_kelas` (`id_kelas`),
   ADD CONSTRAINT `FK_tb_tagihan_tb_sekolah` FOREIGN KEY (`npsn`) REFERENCES `tb_sekolah` (`npsn`);
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `tb_log_aktivitas`
+--
+
+CREATE TABLE IF NOT EXISTS `tb_log_aktivitas` (
+  `id_log` int(11) NOT NULL AUTO_INCREMENT,
+  `npsn` int(10) DEFAULT NULL,
+  `user_id` varchar(50) NOT NULL,
+  `nama_user` varchar(100) NOT NULL,
+  `role` varchar(50) NOT NULL,
+  `aksi` varchar(50) NOT NULL,
+  `modul` varchar(100) NOT NULL,
+  `keterangan` text,
+  `ip_address` varchar(45) DEFAULT NULL,
+  `user_agent` varchar(255) DEFAULT NULL,
+  `waktu` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id_log`),
+  KEY `idx_log_npsn` (`npsn`),
+  KEY `idx_log_aksi` (`aksi`),
+  KEY `idx_log_waktu` (`waktu`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

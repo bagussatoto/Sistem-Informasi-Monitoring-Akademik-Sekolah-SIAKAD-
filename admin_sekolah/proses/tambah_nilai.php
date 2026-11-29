@@ -1,5 +1,6 @@
 <?php 
   include_once("koneksi.php");
+  include_once(__DIR__ . "/../../includes/audit_helper.php");
   session_start();
 
           $nama_pelajaran         = $_POST['nama_pelajaran'];
@@ -45,6 +46,7 @@
     }
 
     if($sql){
+      catat_log($conn, 'TAMBAH', 'Nilai Akademik', "Membuat daftar nilai mapel $nama_pelajaran kelas $nama_kelas ($nama_jurusan)");
 
       echo "
       <script>

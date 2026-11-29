@@ -1,5 +1,6 @@
 <?php 
 	include_once("koneksi.php");
+	include_once(__DIR__ . "/../../includes/audit_helper.php");
 	session_start();
 
 
@@ -10,6 +11,7 @@
 								
 
 if ($sql) {
+	catat_log($conn, 'HAPUS', 'Data Siswa', 'Menghapus data siswa NIPD: ' . $id);
 	echo "
 	<script>
 	  alert('Data Berhasil Dihapus');

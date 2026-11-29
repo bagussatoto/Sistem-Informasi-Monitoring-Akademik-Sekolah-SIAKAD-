@@ -10,6 +10,7 @@
  */
 
 include_once("proses/koneksi.php");
+include_once(__DIR__ . "/../includes/audit_helper.php");
 session_start();
 
 // ── Proteksi sesi ─────────────────────────────────────────
@@ -29,6 +30,7 @@ if (isset($_GET['action']) && $_GET['action'] === 'download') {
 
     $timestamp = date('Ymd_His');
     $filename  = 'siakad_backup_' . $timestamp . '.sql';
+    catat_log($conn, 'BACKUP', 'Backup Database', 'Mengunduh cadangan basis data penuh: ' . $filename, $nama_login, $nama_login, 'Admin Utama', null);
 
     // Metode 1: mysqldump via exec()
     $exec_available = function_exists('exec') && !in_array('exec', array_map('trim', explode(',', ini_get('disable_functions'))));

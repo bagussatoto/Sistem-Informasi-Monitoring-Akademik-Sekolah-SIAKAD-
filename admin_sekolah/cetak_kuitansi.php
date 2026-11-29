@@ -6,9 +6,11 @@ if(!isset($_SESSION['npsn']) || empty($_SESSION['npsn'])){
 }
 
 include_once("proses/koneksi.php");
+include_once(__DIR__ . "/../includes/audit_helper.php");
 
 $id_pembayaran = isset($_GET['id']) ? mysqli_real_escape_string($conn, $_GET['id']) : '';
 $npsn = $_SESSION['npsn'];
+catat_log($conn, 'CETAK', 'Keuangan & SPP', 'Mencetak Kuitansi Pembayaran ID: ' . $id_pembayaran);
 
 // Fungsi Terbilang Rupiah Otomatis
 function penyebut($nilai) {

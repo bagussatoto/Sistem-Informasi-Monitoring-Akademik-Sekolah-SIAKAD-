@@ -1,5 +1,6 @@
 <?php 
 	include_once("koneksi.php");
+	include_once(__DIR__ . "/../../includes/audit_helper.php");
 	session_start();
 
 
@@ -10,6 +11,7 @@
 								
 
 if ($sql) {
+	catat_log($conn, 'HAPUS', 'Nilai Akademik', 'Menghapus data nilai ID: ' . $id);
 	echo "
             <script>
               alert('Data Berhasil Dihapus');
