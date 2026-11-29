@@ -56,7 +56,8 @@
     <script src="https://oss.maxcdn.com/html5shiv/3.7.2/html5shiv.min.js"></script>
     <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
     <![endif]-->
-  </head>
+    <link rel="stylesheet" type="text/css" href="../asset/css/dark-mode.css"/>
+</head>
 
 <body id="mimin" class="dashboard">
       <!-- start: Header -->
@@ -521,5 +522,6 @@
 </script>
 <?php render_dashboard_charts_js($dashboard_stats, '../asset/js/plugins/chart.umd.min.js'); ?>
 <!-- end: Javascript -->
+<script src="../asset/js/dark-mode.js"></script>
 </body>
 </html>

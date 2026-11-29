@@ -23,6 +23,7 @@
 <script src="asset/js/plugins/nouislider.min.js"></script>
 <script src="asset/js/plugins/jquery.validate.min.js"></script>
 
+  <link rel="stylesheet" type="text/css" href="../asset/css/dark-mode.css"/>
 </head>
 <body>
     <form id="form1" runat="server">
@@ -49,6 +50,7 @@
         
         </script>
 
+<script src="../asset/js/dark-mode.js"></script>
 </body>
 </html>
 

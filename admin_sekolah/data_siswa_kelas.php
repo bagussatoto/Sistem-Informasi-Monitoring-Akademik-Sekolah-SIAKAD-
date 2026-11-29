@@ -35,6 +35,7 @@ $sql_jurusan = mysqli_query($conn,"SELECT * FROM tb_jurusan where npsn='$npsn'")
       <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
       <![endif]-->
 
+  <link rel="stylesheet" type="text/css" href="../asset/css/dark-mode.css"/>
 </head>
 
 <body id="mimin" class="dashboard">
@@ -388,5 +389,6 @@ $(document).ready(function(){
 });
 </script>
 
+<script src="../asset/js/dark-mode.js"></script>
 </body>
 </html>

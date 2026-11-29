@@ -20,6 +20,7 @@ function render_ganti_password_page($conn, $portal_hint, $portal_label, $avatar_
   <link rel="stylesheet" type="text/css" href="asset/css/plugins/simple-line-icons.css"/>
   <link rel="stylesheet" type="text/css" href="asset/css/plugins/animate.min.css"/>
   <link href="asset/css/style.css" rel="stylesheet">
+  <link rel="stylesheet" type="text/css" href="../asset/css/dark-mode.css"/>
   <link rel="shortcut icon" href="asset/img/logomi.png">
 </head>
 <body id="mimin" class="dashboard">
@@ -59,6 +60,7 @@ function render_ganti_password_page($conn, $portal_hint, $portal_label, $avatar_
 
   <script src="asset/js/jquery.min.js"></script>
   <script src="asset/js/bootstrap.min.js"></script>
+  <script src="../asset/js/dark-mode.js"></script>
 </body>
 </html>
     <?php

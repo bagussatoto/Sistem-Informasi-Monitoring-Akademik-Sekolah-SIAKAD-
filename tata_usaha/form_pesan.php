@@ -64,6 +64,7 @@ $(document).ready(function(){
 </script>
 
 
+  <link rel="stylesheet" type="text/css" href="../asset/css/dark-mode.css"/>
 </head>
 
 <body id="mimin" class="dashboard">
@@ -569,5 +570,6 @@ function readURL(input) {
 
 </script>
 <!-- end: Javascript -->
+<script src="../asset/js/dark-mode.js"></script>
 </body>
 </html>

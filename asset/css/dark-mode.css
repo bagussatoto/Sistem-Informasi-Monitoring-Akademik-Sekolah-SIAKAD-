@@ -1,0 +1,187 @@
+/**
+ * ============================================================
+ * Tema Mode Gelap (Dark Mode) — SIAKAD
+ * Sistem Informasi Monitoring Akademik Sekolah
+ * ------------------------------------------------------------
+ * Penulis : Bagus Budi Satoto (Web Developer)
+ * Email   : bagusbudi1308@gmail.com
+ * ============================================================
+ */
+
+html.dark-mode,
+body.dark-mode {
+  background-color: #111622 !important;
+  color: #e2e8f0 !important;
+}
+
+body.dark-mode #content,
+body.dark-mode .mimin-wrapper,
+body.dark-mode .profile-v1-body,
+body.dark-mode .container,
+body.dark-mode .container-fluid {
+  background-color: #111622 !important;
+  color: #e2e8f0 !important;
+}
+
+/* Navbar & Header */
+body.dark-mode .navbar-default.header {
+  background-color: #181f2e !important;
+  border-bottom: 1px solid #2a3449 !important;
+}
+
+body.dark-mode .navbar-default .navbar-brand,
+body.dark-mode .navbar-default .navbar-nav > li > a,
+body.dark-mode .user-name span {
+  color: #f1f5f9 !important;
+}
+
+/* Sidebar */
+body.dark-mode #left-menu .sub-left-menu {
+  background-color: #161c2a !important;
+  border-right: 1px solid #2a3449 !important;
+}
+
+body.dark-mode #left-menu .sub-left-menu ul li a {
+  color: #cbd5e1 !important;
+}
+
+body.dark-mode #left-menu .sub-left-menu ul li a:hover,
+body.dark-mode #left-menu .sub-left-menu ul li.active > a {
+  background-color: #222b3f !important;
+  color: #60a5fa !important;
+}
+
+body.dark-mode #left-menu .sub-left-menu .tree li a {
+  background-color: #131926 !important;
+}
+
+/* Panels & Cards */
+body.dark-mode .panel,
+body.dark-mode .box-v3,
+body.dark-mode .box-v5,
+body.dark-mode .box-v7,
+body.dark-mode .well,
+body.dark-mode .modal-content {
+  background-color: #1b2232 !important;
+  border-color: #2b354b !important;
+  color: #e2e8f0 !important;
+}
+
+body.dark-mode .panel-heading,
+body.dark-mode .panel-footer,
+body.dark-mode .modal-header,
+body.dark-mode .modal-footer,
+body.dark-mode .bg-white {
+  background-color: #212a3d !important;
+  border-color: #2d384f !important;
+  color: #f1f5f9 !important;
+}
+
+body.dark-mode h1,
+body.dark-mode h2,
+body.dark-mode h3,
+body.dark-mode h4,
+body.dark-mode h5,
+body.dark-mode h6,
+body.dark-mode .media-heading,
+body.dark-mode label {
+  color: #f1f5f9 !important;
+}
+
+body.dark-mode .text-muted,
+body.dark-mode .help-block {
+  color: #94a3b8 !important;
+}
+
+/* Tables & DataTables */
+body.dark-mode .table,
+body.dark-mode table.dataTable {
+  background-color: #1b2232 !important;
+  color: #e2e8f0 !important;
+}
+
+body.dark-mode .table > thead > tr > th,
+body.dark-mode .table > tbody > tr > td,
+body.dark-mode .table > tfoot > tr > td,
+body.dark-mode .table-bordered,
+body.dark-mode .table-bordered > thead > tr > th,
+body.dark-mode .table-bordered > tbody > tr > td {
+  border-color: #2d384f !important;
+}
+
+body.dark-mode .table-striped > tbody > tr:nth-of-type(odd) {
+  background-color: #1f2738 !important;
+}
+
+body.dark-mode .table-hover > tbody > tr:hover {
+  background-color: #283349 !important;
+}
+
+/* Forms & Inputs */
+body.dark-mode .form-control,
+body.dark-mode select.form-control,
+body.dark-mode textarea,
+body.dark-mode .input-group-addon {
+  background-color: #131926 !important;
+  border-color: #33415c !important;
+  color: #f1f5f9 !important;
+}
+
+body.dark-mode .form-control::placeholder,
+body.dark-mode textarea::placeholder {
+  color: #64748b !important;
+}
+
+/* Dropdowns & Pagination */
+body.dark-mode .dropdown-menu {
+  background-color: #1e2638 !important;
+  border-color: #33415c !important;
+}
+
+body.dark-mode .dropdown-menu > li > a {
+  color: #e2e8f0 !important;
+}
+
+body.dark-mode .dropdown-menu > li > a:hover {
+  background-color: #2a354d !important;
+  color: #fff !important;
+}
+
+body.dark-mode .pagination > li > a,
+body.dark-mode .pagination > li > span {
+  background-color: #1b2232 !important;
+  border-color: #2d384f !important;
+  color: #cbd5e1 !important;
+}
+
+body.dark-mode .pagination > .active > a,
+body.dark-mode .pagination > .active > span {
+  background-color: #2563eb !important;
+  border-color: #2563eb !important;
+  color: #fff !important;
+}
+
+/* Dark Mode Toggle Button in Navbar */
+.siakad-theme-btn {
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #fff;
+  border-radius: 20px;
+  padding: 5px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 11px;
+  margin-right: 12px;
+  transition: all 0.2s ease;
+}
+
+.siakad-theme-btn:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+body.dark-mode .siakad-theme-btn {
+  background: #28344e;
+  border-color: #475569;
+  color: #fbbf24;
+}

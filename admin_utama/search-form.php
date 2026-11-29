@@ -66,11 +66,13 @@ $(document).ready(function(){
     });
 });
 </script>
+  <link rel="stylesheet" type="text/css" href="../asset/css/dark-mode.css"/>
 </head>
 <body>
     <div class="search-box">
         <input type="text" autocomplete="off" placeholder="Search country..." />
         <div class="result"></div>
     </div>
+<script src="../asset/js/dark-mode.js"></script>
 </body>
 </html>

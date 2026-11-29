@@ -103,6 +103,7 @@ function badge_aksi($aksi) {
     .table-audit th { background: #f1f5f9; color: #334155; font-weight: 600; }
     .table-audit td { vertical-align: middle !important; font-size: 0.92em; }
   </style>
+  <link rel="stylesheet" type="text/css" href="../asset/css/dark-mode.css"/>
 </head>
 <body id="mimin" class="dashboard">
 
@@ -304,5 +305,6 @@ function badge_aksi($aksi) {
     }
     updateJam(); setInterval(updateJam, 1000);
   </script>
+<script src="../asset/js/dark-mode.js"></script>
 </body>
 </html>

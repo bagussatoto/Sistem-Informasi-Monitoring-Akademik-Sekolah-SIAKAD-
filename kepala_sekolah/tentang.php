@@ -27,7 +27,8 @@ session_start();
     <script src="https://oss.maxcdn.com/html5shiv/3.7.2/html5shiv.min.js"></script>
     <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
     <![endif]-->
-  </head>
+    <link rel="stylesheet" type="text/css" href="../asset/css/dark-mode.css"/>
+</head>
 
   <body id="mimin" class="dashboard">
     <!-- start: Header -->
@@ -779,5 +780,6 @@ session_start();
 <!-- custom -->
 <script src="asset/js/main.js"></script>
 <!-- end: Javascript -->
+<script src="../asset/js/dark-mode.js"></script>
 </body>
 </html>

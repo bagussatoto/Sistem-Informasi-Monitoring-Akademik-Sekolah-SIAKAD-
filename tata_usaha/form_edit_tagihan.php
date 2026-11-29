@@ -44,6 +44,7 @@ $kelas = $data['id_kelas'];
       <script src="https://oss.maxcdn.com/html5shiv/3.7.2/html5shiv.min.js"></script>
       <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
       <![endif]-->
+  <link rel="stylesheet" type="text/css" href="../asset/css/dark-mode.css"/>
 </head>
 
 <body id="mimin" class="dashboard">
@@ -571,5 +572,6 @@ $kelas = $data['id_kelas'];
 </script>
 
 
+<script src="../asset/js/dark-mode.js"></script>
 </body>
 </html>

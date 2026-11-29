@@ -153,6 +153,10 @@ Sistem dirancang modular untuk mengakomodasi seluruh proses bisnis institusi pen
 - Halaman error custom (`error.php` & `404.php`) yang ramah pengguna untuk status HTTP `400`, `403`, `404`, `500`, dan `503`.
 - Konfigurasi `.htaccess` dengan `Options -Indexes` untuk menonaktifkan directory listing serta pengalihan otomatis URL yang tidak ditemukan ke halaman `404`.
 
+### 9. Mode Gelap (Dark Mode) Persisten
+- Tombol pengalih **Mode Gelap / Mode Terang** tersedia langsung di bilah navigasi atas pada seluruh 8 portal (`asset/css/dark-mode.css` & `asset/js/dark-mode.js`).
+- Preferensi tema disimpan secara otomatis di `localStorage` browser sehingga tetap aktif saat berpindah halaman atau portal, sekaligus menyesuaikan warna teks/grid **Chart.js**.
+
 ---
 
 ## 📸 Tangkapan Layar (Screenshots)

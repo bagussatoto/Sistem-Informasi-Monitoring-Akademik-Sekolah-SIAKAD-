@@ -27,7 +27,8 @@
 	}
 	</style>
 	
-<style>@font-face{font-family:uc-nexus-iconfont;src:url(chrome-extension://pogijhnlcfmcppgimcaccdkmbedjkmhi/res/font_9qmmi8b8jsxxbt9.woff) format('woff'),url(chrome-extension://pogijhnlcfmcppgimcaccdkmbedjkmhi/res/font_9qmmi8b8jsxxbt9.ttf) format('truetype')}</style></head>
+<style>@font-face{font-family:uc-nexus-iconfont;src:url(chrome-extension://pogijhnlcfmcppgimcaccdkmbedjkmhi/res/font_9qmmi8b8jsxxbt9.woff) format('woff'),url(chrome-extension://pogijhnlcfmcppgimcaccdkmbedjkmhi/res/font_9qmmi8b8jsxxbt9.ttf) format('truetype')}</style>  <link rel="stylesheet" type="text/css" href="../asset/css/dark-mode.css"/>
+</head>
 <body>
 <div class="container">
 	<h3>FORM</h3>
@@ -73,4 +74,5 @@
 </script>
 	
 
+<script src="../asset/js/dark-mode.js"></script>
 </body></html>

@@ -248,6 +248,7 @@ $profil_row    = mysqli_fetch_array($profil_result);
     }
     .breadcrumb-wrap { margin-bottom: 0; padding: 10px 0 0; }
   </style>
+  <link rel="stylesheet" type="text/css" href="../asset/css/dark-mode.css"/>
 </head>
 <body id="mimin" class="dashboard">
 
@@ -426,5 +427,6 @@ $profil_row    = mysqli_fetch_array($profil_result);
     updateJam();
     setInterval(updateJam, 1000);
   </script>
+<script src="../asset/js/dark-mode.js"></script>
 </body>
 </html>

@@ -143,6 +143,7 @@ while ($tbl = mysqli_fetch_row($tables_result)) {
     .info-box { background:#eaf6fb; border-left:4px solid #2980b9; border-radius:6px; padding:14px 18px; margin-top:20px; font-size:.93em; color:#2c3e50; }
     .warn-box { background:#fef9e7; border-left:4px solid #f39c12; border-radius:6px; padding:14px 18px; margin-top:12px; font-size:.93em; color:#7d6608; }
   </style>
+  <link rel="stylesheet" type="text/css" href="../asset/css/dark-mode.css"/>
 </head>
 <body id="mimin" class="dashboard">
   <nav class="navbar navbar-default header navbar-fixed-top">
@@ -250,5 +251,6 @@ while ($tbl = mysqli_fetch_row($tables_result)) {
     }
     updateJam(); setInterval(updateJam, 1000);
   </script>
+<script src="../asset/js/dark-mode.js"></script>
 </body>
 </html>
